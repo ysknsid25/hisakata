@@ -54,7 +54,7 @@
 
 ## 5. 公開の準備
 
-- [ ] 5-1 rate limit を設定する（[参考記事](https://anarchysticky.com/stacks/4e2f0958-084b-41ef-a814-896112c1510a)。例外の詳細は画面に返さない）
+- [x] 5-1 rate limit を設定する（[参考記事](https://anarchysticky.com/stacks/4e2f0958-084b-41ef-a814-896112c1510a)。例外の詳細は画面に返さない）
 - [ ] 5-2 ドメインの設定方法を説明する（デプロイの前）
 - [ ] 5-3 `README.md` と `AGENTS.md` にアプリの内容を書く
 - [ ] 5-4 デプロイする

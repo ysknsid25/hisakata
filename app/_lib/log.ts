@@ -2,6 +2,8 @@
 export const LOG_EVENT = {
   requestReceived: 'request.received',
   requestRestricted: 'request.restricted',
+  rateLimited: 'request.rate-limited',
+  rateLimitFailed: 'request.rate-limit-failed',
   routeHandled: 'route.handled',
   basicAuthFailed: 'basic-auth.failed',
   serverError: 'server.error',
