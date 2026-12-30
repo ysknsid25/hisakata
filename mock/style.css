@@ -61,3 +61,9 @@ main.review { gap: 16px; padding-top: 12px; }
 .pager { display: flex; gap: 12px; }
 .pager button { width: 48px; height: 48px; border: 1px solid #8886; border-radius: 50%; background: Canvas; color: inherit; font-size: 1.5rem; cursor: pointer; }
 .pager button:disabled { opacity: 0.3; cursor: default; }
+
+/* 一覧 */
+main.list { max-width: 80rem; }
+.poems { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 16px; justify-self: stretch; margin: 0; padding: 0; list-style: none; }
+.poems li { padding: 12px; border: 1px solid #8884; border-radius: 12px; }
+.poems p { margin: 0; }

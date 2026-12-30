@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { EXTERNAL_LINKS } from '../app/_lib/links';
 import { PATHS } from '../app/_lib/paths';
+import { POEMS_TITLE } from '../app/_lib/site';
 import { questionCounts, start } from './play';
 
 const PHONE = { width: 375, height: 667 };
@@ -17,7 +18,7 @@ test('スマホの幅でも、ハンバーガーメニューから Issue と一�
   await page.setViewportSize(PHONE);
   await page.goto(PATHS.home);
   const issues = page.getByRole('link', { name: '機能追加・バグ報告' });
-  const poems = page.getByRole('link', { name: '百人一首一覧' });
+  const poems = page.getByRole('link', { name: POEMS_TITLE });
   await expect(issues).toBeHidden();
   await expect(poems).toBeHidden();
 

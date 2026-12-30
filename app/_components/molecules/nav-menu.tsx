@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { type MouseEvent, useId } from 'react';
 import { EXTERNAL_LINKS } from '@/app/_lib/links';
 import { PATHS } from '@/app/_lib/paths';
+import { POEMS_TITLE } from '@/app/_lib/site';
 
 const LABEL = 'メニュー';
 const FOCUS_RING = 'outline-none focus-visible:ring-2 focus-visible:ring-ring';
@@ -35,7 +36,7 @@ export function NavMenu() {
             <a href={EXTERNAL_LINKS.issues} target="_blank" rel="noopener noreferrer" className={ITEM} onClick={close}>機能追加・バグ報告</a>
           </li>
           <li>
-            <Link href={PATHS.poems} className={ITEM} onClick={close}>百人一首一覧</Link>
+            <Link href={PATHS.poems} className={ITEM} onClick={close}>{POEMS_TITLE}</Link>
           </li>
         </ul>
       </nav>

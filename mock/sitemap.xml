@@ -3,4 +3,7 @@
   <url>
     <loc>http://localhost:3001/</loc>
   </url>
+  <url>
+    <loc>http://localhost:3001/poems</loc>
+  </url>
 </urlset>

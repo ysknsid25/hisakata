@@ -2,6 +2,7 @@ import { expect, waitFor } from 'storybook/test';
 import preview from '../../../.storybook/preview';
 import { EXTERNAL_LINKS } from '../../_lib/links';
 import { PATHS } from '../../_lib/paths';
+import { POEMS_TITLE } from '../../_lib/site';
 import { NavMenu } from './nav-menu';
 
 const meta = preview.meta({ component: NavMenu });
@@ -10,7 +11,7 @@ export const Closed = meta.story({
   /** 開くまで、項目は出さない */
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'メニュー' })).toBeVisible();
-    await expect(canvas.queryByRole('link', { name: '百人一首一覧' })).toBeNull();
+    await expect(canvas.queryByRole('link', { name: POEMS_TITLE })).toBeNull();
   },
 });
 
@@ -21,7 +22,7 @@ export const Open = meta.story({
     const issues = canvas.getByRole('link', { name: '機能追加・バグ報告' });
     await expect(issues).toHaveAttribute('href', EXTERNAL_LINKS.issues);
     await expect(issues).toHaveAttribute('rel', 'noopener noreferrer');
-    await expect(canvas.getByRole('link', { name: '百人一首一覧' })).toHaveAttribute('href', PATHS.poems);
+    await expect(canvas.getByRole('link', { name: POEMS_TITLE })).toHaveAttribute('href', PATHS.poems);
   },
 });
 

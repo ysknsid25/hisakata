@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>百人一首一覧 | HISAKATA</title>
+  <meta name="description" content="小倉百人一首の100首を、番号順に読み仮名つきで一覧できます。">
+  <link rel="canonical" href="/poems">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="list">
+    <h1>百人一首一覧</h1>
+    <ol class="poems"></ol>
+  </main>
+  <script src="/header.js"></script>
+  <script type="module">
+    const poems = await (await fetch('/poems.json')).json();
+    document.querySelector('.poems').innerHTML = poems.map(({ number, poet, kamiNoKu, shimoNoKu }) =>
+      `<li><p>${number}番 ${poet}</p><p>${kamiNoKu.join(' ')}</p><p>${shimoNoKu.join(' ')}</p></li>`).join('');
+  </script>
+</body>
+</html>
