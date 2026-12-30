@@ -25,7 +25,7 @@
 - [x] 1-7 褒め言葉（n問中x問正解と、割合ごとのメッセージ）
   - 8割以上「すごい！」、5割以上「あとすこし！」、5割未満「もう少し頑張ろう」
 - [x] 1-8 紙吹雪（参考: anarchy-sticky の `app/(app)/coming-soon/_components/confetti.tsx`）
-- [ ] 1-9 シェアボタン（X、Bluesky）
+- [x] 1-9 シェアボタン（X、Bluesky）
 - [ ] 1-10 ちはやふる基金リンク
   - https://supporter.chihayafund.com/
   - 「もしよければ『ちはやふる基金』への寄付を何卒よろしくお願いします」
