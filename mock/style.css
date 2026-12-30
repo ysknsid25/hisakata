@@ -85,3 +85,8 @@ main.list { max-width: 80rem; }
 .learned:hover .hint, .learned:focus-within .hint { display: block; }
 .poems li { position: relative; }
 .poems .learned { position: absolute; top: 12px; right: 12px; }
+
+/* 覚えた歌を除く */
+.exclude { display: flex; align-items: center; gap: 8px; }
+.exclude button { border: 0; background: none; color: inherit; font-size: 1.25rem; cursor: pointer; }
+.exclude [popover] { max-width: 14rem; padding: 8px; border-radius: 8px; }

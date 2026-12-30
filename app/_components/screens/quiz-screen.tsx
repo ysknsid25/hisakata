@@ -3,10 +3,12 @@
 import { useRouter } from 'next/navigation';
 import { useEffect, useEffectEvent, useState } from 'react';
 import { alchemist, type QuestionCount } from '@/alchemy';
+import { fetchLearned } from '@/app/_lib/learned-client';
+import { LOG_EVENT, warn } from '@/app/_lib/log';
 import { PATHS } from '@/app/_lib/paths';
 import poems from '@/app/_lib/poems.json';
 import { createQuiz } from '@/app/_lib/quiz';
-import { type Answers, parseQuestionCount, saveAnswers, STORAGE_KEYS } from '@/app/_lib/session';
+import { type Answers, parseQuizSetting, saveAnswers, STORAGE_KEYS } from '@/app/_lib/session';
 import { AnswerMark } from '../atoms/answer-mark';
 import { Countdown } from '../atoms/countdown';
 import { QuizProgress } from '../atoms/quiz-progress';
@@ -14,9 +16,9 @@ import { KarutaCard } from '../molecules/karuta-card';
 import { useStored } from './use-stored';
 
 /** 出題の本体。問題は、開いたブラウザで 1 回だけ作る */
-function QuizPlay({ count }: { count: QuestionCount }) {
+function QuizPlay({ count, learned }: { count: QuestionCount; learned: ReadonlySet<number> }) {
   const router = useRouter();
-  const [questions] = useState(() => createQuiz(poems, count));
+  const [questions] = useState(() => createQuiz(poems, count, Math.random, poem => learned.has(poem.number)));
   const [answers, setAnswers] = useState<Answers>([]);
   /** 答えた直後だけ、正解かどうかが入る */
   const [marked, setMarked] = useState<boolean | null>(null);
@@ -70,14 +72,46 @@ function QuizPlay({ count }: { count: QuestionCount }) {
   );
 }
 
+type LoadProps = {
+  /** ストーリーでは、通信しないものに差し替える */
+  load?: typeof fetchLearned;
+};
+
+/** 覚えた歌を除くときは、読み込んでから問題を作る。読み込めなければ、すべての歌から出す */
+function QuizWithoutLearned({ count, load = fetchLearned }: LoadProps & { count: QuestionCount }) {
+  const [learned, setLearned] = useState<ReadonlySet<number> | null>(null);
+
+  useEffect(() => {
+    let current = true;
+    load()
+      .catch(() => {
+        warn({ event: LOG_EVENT.learnedSyncFailed });
+        return [];
+      })
+      .then((numbers) => {
+        if (current) setLearned(new Set(numbers));
+      });
+    return () => {
+      current = false;
+    };
+  }, [load]);
+
+  return learned && <QuizPlay count={count} learned={learned} />;
+}
+
+/** どの歌も覚えていないことにする */
+const NONE: ReadonlySet<number> = new Set();
+
 /** 出題の画面 */
-export function QuizScreen() {
-  const count = useStored(STORAGE_KEYS.questionCount, parseQuestionCount);
+export function QuizScreen({ load }: LoadProps) {
+  const setting = useStored(STORAGE_KEYS.setting, parseQuizSetting);
 
   return (
     <main className="mx-auto grid max-w-md justify-items-center gap-2 px-4 py-2">
       <h1 className="sr-only">出題</h1>
-      {count && <QuizPlay count={count} />}
+      {setting && (setting.excludeLearned
+        ? <QuizWithoutLearned count={setting.questionCount} load={load} />
+        : <QuizPlay count={setting.questionCount} learned={NONE} />)}
     </main>
   );
 }

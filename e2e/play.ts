@@ -1,6 +1,7 @@
 import { expect, type Page } from '@playwright/test';
 import { alchemist } from '../alchemy';
 import { PATHS } from '../app/_lib/paths';
+import { EXCLUDE_LEARNED_LABEL } from '../app/_lib/site';
 import { plainText, poemOf } from './poems';
 
 export const { answerTimeLimitSeconds, answerMarkMs, questionCounts } = alchemist.values;
@@ -16,9 +17,10 @@ export const kamiNoKu = (page: Page) => page.getByRole('group', { name: '上の�
 export const choices = (page: Page) => page.getByRole('group', { name: '下の句を選ぶ' }).getByRole('button');
 
 /** 時間を止められるようにしてから、問題数を選んで始める */
-export async function start(page: Page, total: number) {
+export async function start(page: Page, total: number, { excludeLearned = false } = {}) {
   await page.clock.install();
   await page.goto(PATHS.home);
+  if (excludeLearned) await page.getByRole('checkbox', { name: EXCLUDE_LEARNED_LABEL }).check();
   await page.getByText(`${total}問`, { exact: true }).click();
   await page.getByRole('button', { name: 'スタート' }).click();
   await expect(progress(page, 1, total)).toBeVisible();

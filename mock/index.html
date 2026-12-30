@@ -19,6 +19,11 @@
         <label><input type="radio" name="question-count" value="10">10問</label>
       </div>
     </fieldset>
+    <div class="exclude">
+      <label><input type="checkbox" name="exclude-learned">覚えた歌を除く</label>
+      <button type="button" popovertarget="exclude-hint" aria-label="覚えた歌を除くの説明">ⓘ</button>
+      <div id="exclude-hint" popover role="tooltip">覚えていない歌が出題数より少ないときは、覚えた歌からも出題します</div>
+    </div>
     <button type="button" class="start">スタート</button>
     <a class="fund" href="https://chihayafund.stores.jp/" target="_blank" rel="noopener noreferrer">もしよければ『ちはやふる基金』への寄付を何卒よろしくお願いします</a>
   </main>
@@ -27,6 +32,7 @@
     // 問題数は、次の画面が読めるようにブラウザの中だけに置く
     document.querySelector('.start').addEventListener('click', () => {
       sessionStorage.setItem('question-count', document.querySelector('[name="question-count"]:checked').value);
+      sessionStorage.setItem('exclude-learned', document.querySelector('[name="exclude-learned"]').checked);
       location.href = '/quiz';
     });
   </script>

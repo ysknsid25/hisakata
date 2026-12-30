@@ -41,4 +41,27 @@ describe('出題', () => {
     createQuiz(poems, COUNT);
     expect(poems).toEqual(POEMS);
   });
+
+  /** 1 から下の番号だけを覚えたことにして、正解の番号を小さい順に返す */
+  const askedWhenLearnedBelow = (first: number, value: number) =>
+    createQuiz(POEMS, COUNT, always(value), poem => poem < first).map(({ answer }) => answer).sort((a, b) => a - b);
+
+  it.each(EDGES)('覚えた歌は出さない（乱数 %f）', (value) => {
+    expect(askedWhenLearnedBelow(91, value)).toEqual(POEMS.slice(90));
+  });
+
+  it.each(EDGES)('覚えていない歌が足りなければ、全部出したうえで、覚えた歌から足す（乱数 %f）', (value) => {
+    const asked = askedWhenLearnedBelow(99, value);
+    expect(new Set(asked).size).toBe(COUNT);
+    expect(asked).toEqual(expect.arrayContaining([99, 100]));
+  });
+
+  it('すべて覚えていても出題する', () => {
+    expect(new Set(askedWhenLearnedBelow(101, 0.5)).size).toBe(COUNT);
+  });
+
+  it('足した覚えた歌が、いつも後ろに並ぶわけではない', () => {
+    const answers = createQuiz(POEMS, COUNT, always(0.999999), poem => poem < 99).map(({ answer }) => answer);
+    expect(answers.slice(0, 2)).not.toEqual([99, 100]);
+  });
 });

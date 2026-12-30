@@ -7,5 +7,8 @@ export const APP_NAME = 'HISAKATA';
 export const POEMS_TITLE = '百人一首一覧';
 /** 「覚えた」の印の説明 */
 export const LEARNED_HINT = '覚えたらチェック';
+/** 出題から覚えた歌を外す設定の名前と、その説明 */
+export const EXCLUDE_LEARNED_LABEL = '覚えた歌を除く';
+export const EXCLUDE_LEARNED_HINT = '覚えていない歌が出題数より少ないときは、覚えた歌からも出題します';
 /** スタート画面のタイトル。検索されることばを入れる */
 export const HOME_TITLE = `百人一首クイズ｜下の句を選んで覚える - ${APP_NAME}`;

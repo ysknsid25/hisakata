@@ -2,7 +2,7 @@ import * as v from 'valibot';
 import { poemCount, questionCounts } from '../../values';
 
 /** 出題の設定 */
-export const quizSetting = v.object({ questionCount: v.picklist(questionCounts) });
+export const quizSetting = v.object({ questionCount: v.picklist(questionCounts), excludeLearned: v.optional(v.boolean(), false) });
 
 /** 1 回の出題の記録。答えは出題した順に並ぶ */
 export const quizRecord = v.object({

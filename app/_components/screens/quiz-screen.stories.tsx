@@ -1,8 +1,8 @@
 import { getRouter } from '@storybook/nextjs-vite/navigation.mock';
-import { expect, waitFor } from 'storybook/test';
+import { expect, fn, waitFor } from 'storybook/test';
 import preview from '../../../.storybook/preview';
 import { PATHS } from '../../_lib/paths';
-import { parseAnswers, saveQuestionCount, STORAGE_KEYS } from '../../_lib/session';
+import { parseAnswers, saveQuizSetting, STORAGE_KEYS } from '../../_lib/session';
 import { QuizScreen } from './quiz-screen';
 
 const TOTAL = 5;
@@ -15,7 +15,7 @@ export const Default = meta.story({
   /** 5 問を選んで始めたことにする */
   beforeEach: () => {
     sessionStorage.clear();
-    saveQuestionCount(TOTAL);
+    saveQuizSetting(TOTAL);
   },
   /** 全問に答えると、答えを残して結果へ進むことを確かめる */
   play: async ({ canvas, userEvent }) => {
@@ -40,5 +40,32 @@ export const Direct = meta.story({
   /** スタート画面に戻すことを確かめる */
   play: async () => {
     await waitFor(() => expect(getRouter().replace).toHaveBeenCalledWith(PATHS.home));
+  },
+});
+
+export const ExcludingLearned = meta.story({
+  args: { load: fn(async () => [1, 2, 3]) },
+  /** 覚えた歌を除くことにする */
+  beforeEach: () => {
+    sessionStorage.clear();
+    saveQuizSetting(TOTAL, true);
+  },
+  /** 覚えた歌を読み込んでから出題する */
+  play: async ({ args, canvas }) => {
+    await waitFor(() => expect(canvas.getByText(`全${TOTAL}問中 1問目`)).toBeVisible(), WAIT);
+    await expect(args.load).toHaveBeenCalled();
+  },
+});
+
+export const LoadFailed = meta.story({
+  args: { load: fn(async () => { throw new Error('failed'); }) },
+  /** 覚えた歌を除くことにする */
+  beforeEach: () => {
+    sessionStorage.clear();
+    saveQuizSetting(TOTAL, true);
+  },
+  /** 読み込めなくても出題する */
+  play: async ({ canvas }) => {
+    await waitFor(() => expect(canvas.getByText(`全${TOTAL}問中 1問目`)).toBeVisible(), WAIT);
   },
 });

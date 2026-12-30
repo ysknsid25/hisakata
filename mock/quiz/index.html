@@ -27,12 +27,15 @@
     const poems = await (await fetch('/poems.json')).json();
     const phrases = list => list.map(phrase => `<span>${phrase}</span>`).join('');
     const answers = [];
+    // 覚えた歌を除くときは、覚えていない歌から順に出し、足りない分だけ覚えた歌を出す
+    const learned = sessionStorage.getItem('exclude-learned') === 'true' ? JSON.parse(localStorage.getItem('learned') ?? '[]') : [];
+    const ordered = [...poems.filter(poem => !learned.includes(poem.number)), ...poems.filter(poem => learned.includes(poem.number))];
     const find = selector => document.querySelector(selector);
 
     // モックは固定の値で動かす。1 番から順に出し、誤りの札は次の番号の下の句にする
     const ask = (index) => {
-      const poem = poems[index];
-      const wrong = poems[index + 1];
+      const poem = ordered[index];
+      const wrong = ordered[index + 1];
       const choices = index % 2 === 0 ? [poem, wrong] : [wrong, poem];
       let remaining = TIME_LIMIT_SECONDS;
 
