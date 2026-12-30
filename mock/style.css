@@ -43,3 +43,19 @@ main.quiz { gap: 8px; padding-block: 8px; }
 .confetti span { position: absolute; top: -16px; width: 7px; height: 12px; animation: fall 3s linear forwards; }
 @keyframes fall { to { transform: translateY(105vh) rotate(720deg); } }
 @media (prefers-reduced-motion: reduce) { .confetti { display: none; } }
+
+/* 復習 */
+.review h2 { margin: 0; font-size: 1.125rem; }
+.review .choices { direction: rtl; }
+.review .card { direction: ltr; text-align: left; }
+.review section { justify-self: stretch; text-align: left; line-height: 2; }
+.review h3 { margin: 0; padding-left: 8px; border-left: 4px solid var(--primary); font-size: 1rem; }
+.review section p { margin: 4px 0 0; }
+/* 閉じると前後の矢印は、押し間違えないように左右の端に離す */
+.toolbar { display: flex; justify-content: space-between; justify-self: stretch; }
+main.review { gap: 16px; padding-top: 12px; }
+.close { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid #8886; border-radius: 50%; background: Canvas; color: #71717a; cursor: pointer; }
+.close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.pager { display: flex; gap: 12px; }
+.pager button { width: 48px; height: 48px; border: 1px solid #8886; border-radius: 50%; background: Canvas; color: inherit; font-size: 1.5rem; cursor: pointer; }
+.pager button:disabled { opacity: 0.3; cursor: default; }

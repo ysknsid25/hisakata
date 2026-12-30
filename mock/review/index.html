@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>復習 | HISAKATA</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="review">
+    <div class="toolbar">
+      <button type="button" class="close" aria-label="復習を終える" title="復習を終える">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 18 18M18 6 6 18"/></svg>
+      </button>
+      <nav class="pager" aria-label="歌の移動">
+        <button type="button" class="previous" aria-label="前の歌">‹</button>
+        <button type="button" class="next" aria-label="次の歌">›</button>
+      </nav>
+    </div>
+    <p class="progress"></p>
+    <div class="mark"></div>
+    <h2></h2>
+    <div class="choices"><div class="kami card"></div><div class="shimo card"></div></div>
+    <section><h3>現代語訳</h3><p class="translation"></p></section>
+    <section><h3>解説</h3><p class="explanation"></p></section>
+  </main>
+  <script src="/header.js"></script>
+  <script type="module">
+    const answers = JSON.parse(sessionStorage.getItem('answers') ?? 'null');
+    if (!answers) location.replace('/');
+
+    const poems = await (await fetch('/poems.json')).json();
+    const find = selector => document.querySelector(selector);
+    const phrases = list => list.map(phrase => `<span>${phrase}</span>`).join('');
+    let index = 0;
+
+    const show = () => {
+      const { number, correct } = answers[index];
+      const poem = poems[number - 1];
+      const shape = correct ? '<circle cx="12" cy="12" r="9"/>' : '<path d="M5 5 19 19M19 5 5 19"/>';
+
+      find('.progress').textContent = `全${answers.length}問中 ${index + 1}問目`;
+      find('.mark').innerHTML = `<svg viewBox="0 0 24 24" role="img" aria-label="${correct ? '正解' : '不正解'}">${shape}</svg>`;
+      find('h2').textContent = `${poem.number}番 ${poem.poet}`;
+      find('.kami').innerHTML = phrases(poem.kamiNoKu);
+      find('.shimo').innerHTML = phrases(poem.shimoNoKu);
+      find('.translation').textContent = poem.translation;
+      find('.explanation').textContent = poem.explanation;
+      find('.previous').disabled = index === 0;
+      find('.next').disabled = index === answers.length - 1;
+    };
+
+    const move = (step) => {
+      index += step;
+      show();
+      scrollTo(0, 0);
+    };
+    find('.close').addEventListener('click', () => { location.href = '/result'; });
+    find('.previous').addEventListener('click', () => move(-1));
+    find('.next').addEventListener('click', () => move(1));
+    show();
+  </script>
+</body>
+</html>

@@ -13,7 +13,7 @@ const Arrow = ({ d }: { d: string }) => (
 /** 前後の歌に移るボタン */
 export function Pager({ onPrevious, onNext }: Props) {
   return (
-    <nav aria-label="歌の移動" className="flex justify-center gap-8">
+    <nav aria-label="歌の移動" className="flex justify-center gap-3">
       <Button variant="outline" size="icon" aria-label="前の歌" disabled={!onPrevious} onClick={onPrevious}>
         <Arrow d="M15 5 8 12l7 7" />
       </Button>
