@@ -6,10 +6,11 @@ const meta = preview.meta({ component: Praise, args: { total: 10 } });
 
 export const Great = meta.story({
   args: { correct: 8 },
-  /** 8 割以上は「すごい！」 */
+  /** 8 割以上は「すごい！」で、紙吹雪が降る */
   play: async ({ canvas }) => {
     await expect(canvas.getByText('10問中8問正解')).toBeVisible();
     await expect(canvas.getByText('すごい！')).toBeVisible();
+    await expect(canvas.getByTestId('confetti')).toBeInTheDocument();
   },
 });
 
@@ -18,6 +19,7 @@ export const Good = meta.story({
   /** 5 割以上は「あとすこし！」 */
   play: async ({ canvas }) => {
     await expect(canvas.getByText('あとすこし！')).toBeVisible();
+    await expect(canvas.queryByTestId('confetti')).not.toBeInTheDocument();
   },
 });
 
