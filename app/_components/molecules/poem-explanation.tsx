@@ -1,10 +1,14 @@
+import { RubyText } from '../atoms/ruby-text';
 import { KarutaCard } from './karuta-card';
 
 type Props = {
   number: number;
   poet: string;
+  poetKana: string;
   kamiNoKu: readonly string[];
   shimoNoKu: readonly string[];
+  kamiNoKuKana: readonly string[];
+  shimoNoKuKana: readonly string[];
   translation: string;
   explanation: string;
 };
@@ -18,13 +22,16 @@ const Section = ({ title, children }: { title: string; children: string }) => (
 );
 
 /** 1 首の札と解説。縦書きは右から読むので、上の句を右に置く */
-export function PoemExplanation({ number, poet, kamiNoKu, shimoNoKu, translation, explanation }: Props) {
+export function PoemExplanation({ number, poet, poetKana, kamiNoKu, shimoNoKu, kamiNoKuKana, shimoNoKuKana, translation, explanation }: Props) {
   return (
     <article className="mx-auto grid max-w-md grid-cols-[minmax(0,1fr)] justify-items-center gap-4">
-      <h2 className="m-0 text-lg font-bold">{`${number}番 ${poet}`}</h2>
+      <h2 className="m-0 text-lg font-bold">
+        {`${number}番 `}
+        <RubyText text={poet} kana={poetKana} />
+      </h2>
       <div className="flex w-full flex-row-reverse justify-center gap-3">
-        <KarutaCard phrases={kamiNoKu} />
-        <KarutaCard phrases={shimoNoKu} />
+        <KarutaCard phrases={kamiNoKu} readings={kamiNoKuKana} />
+        <KarutaCard phrases={shimoNoKu} readings={shimoNoKuKana} />
       </div>
       <Section title="現代語訳">{translation}</Section>
       <Section title="解説">{explanation}</Section>
