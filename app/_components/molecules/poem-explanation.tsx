@@ -1,0 +1,33 @@
+import { KarutaCard } from './karuta-card';
+
+type Props = {
+  number: number;
+  poet: string;
+  kamiNoKu: readonly string[];
+  shimoNoKu: readonly string[];
+  translation: string;
+  explanation: string;
+};
+
+/** 見出しの付いた文章 */
+const Section = ({ title, children }: { title: string; children: string }) => (
+  <section className="grid gap-1 justify-self-stretch">
+    <h3 className="m-0 border-l-4 border-primary pl-2 font-bold">{title}</h3>
+    <p className="m-0 leading-loose">{children}</p>
+  </section>
+);
+
+/** 1 首の札と解説。縦書きは右から読むので、上の句を右に置く */
+export function PoemExplanation({ number, poet, kamiNoKu, shimoNoKu, translation, explanation }: Props) {
+  return (
+    <article className="mx-auto grid max-w-md grid-cols-[minmax(0,1fr)] justify-items-center gap-4">
+      <h2 className="m-0 text-lg font-bold">{`${number}番 ${poet}`}</h2>
+      <div className="flex w-full flex-row-reverse justify-center gap-3">
+        <KarutaCard phrases={kamiNoKu} />
+        <KarutaCard phrases={shimoNoKu} />
+      </div>
+      <Section title="現代語訳">{translation}</Section>
+      <Section title="解説">{explanation}</Section>
+    </article>
+  );
+}

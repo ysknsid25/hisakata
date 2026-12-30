@@ -7,6 +7,8 @@ const VARIANTS = {
 
 const SIZES = {
   md: 'h-9 rounded-md px-4',
+  /** アイコンだけの丸いボタン */
+  icon: 'size-12 rounded-full',
   /** 画面の主役になるボタン（スタートなど） */
   lg: 'h-14 rounded-full px-16 text-xl',
 } as const;
