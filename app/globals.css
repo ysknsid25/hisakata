@@ -17,6 +17,8 @@
   --primary: #007b43;
   --primary-foreground: #ffffff;
   --primary-hover: #006336;
+  /* 大きなボタンの下の影。立体的にして、押せることを示す */
+  --primary-shadow: #00552e;
   --destructive: light-dark(#dc2626, #f87171);
   /* かるたの紙と墨。実物の色なので、テーマで変えない */
   --card-paper: #ffffff;

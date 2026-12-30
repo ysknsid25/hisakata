@@ -10,7 +10,7 @@ const SIZES = {
   /** アイコンだけの丸いボタン */
   icon: 'size-12 rounded-full',
   /** 画面の主役になるボタン（スタートなど） */
-  lg: 'h-14 rounded-full px-16 text-xl',
+  lg: 'h-14 rounded-full px-16 text-xl shadow-[0_4px_0_var(--primary-shadow)] active:translate-y-1 active:shadow-none',
 } as const;
 
 export type ButtonVariant = keyof typeof VARIANTS;

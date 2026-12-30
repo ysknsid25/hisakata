@@ -1,0 +1,18 @@
+/* モックは仕様（要素と動き）を固めるためのもの。見た目は大まかでよい */
+:root { color-scheme: light dark; --primary: #007b43; }
+body { margin: 0; font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; }
+header { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-bottom: 1px solid #8884; }
+header a { color: inherit; text-decoration: none; }
+.title { margin-right: auto; font-size: 1.5rem; letter-spacing: 0.1em; }
+@media (max-width: 639px) { .issues { display: none; } }
+main { display: grid; justify-items: center; gap: 24px; max-width: 28rem; margin: 0 auto; padding: 32px 16px; text-align: center; }
+h1 { margin: 0; font-size: 1.5rem; }
+fieldset { margin: 0; border: 0; padding: 0; }
+legend { margin: 0 auto 6px; font-size: 0.875rem; color: #71717a; }
+.switch { display: grid; grid-template-columns: 1fr 1fr; width: 14rem; padding: 4px; border-radius: 12px; background: #8882; }
+.switch label { display: grid; place-items: center; height: 40px; border-radius: 8px; font-size: 1.125rem; cursor: pointer; }
+.switch label:has(:checked) { background: Canvas; font-weight: bold; box-shadow: 0 1px 4px #0004; }
+fieldset label:has(:focus-visible) { outline: 2px solid; outline-offset: 2px; }
+fieldset input { position: absolute; opacity: 0; }
+.start { height: 56px; padding: 0 64px; border: 0; border-radius: 28px; background: var(--primary); color: #fff; font: inherit; font-size: 1.25rem; cursor: pointer; box-shadow: 0 4px 0 #00552e; }
+.fund { margin-top: 24px; display: block; padding: 12px 16px; border: 4px solid #e6b422; border-radius: 12px; background: var(--primary); color: #fff; font-weight: bold; text-decoration: none; }
