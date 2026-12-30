@@ -22,6 +22,8 @@ async function expectPoem(page: Page, poem: (typeof poems)[number]) {
   await expect.poll(() => plainText(page.getByRole('main'))).toContain(poem.shimoNoKu.join(''));
   await expect(page.getByText(poem.translation)).toBeVisible();
   await expect(page.getByText(poem.explanation)).toBeVisible();
+  /** 画面を移る瞬間は、前の画面の canonical が残っていることがある */
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(`${poemPath(poem.number)}$`));
 }
 

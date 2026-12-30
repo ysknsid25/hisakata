@@ -21,9 +21,7 @@ export function Tooltip({ id, text, children }: Props) {
       if (event.key === 'Escape') setOpen(false);
     };
     /** スマホでは、ボタンがフォーカスを持たないことがあるので、外を押したら閉じる */
-    const leave = (event: PointerEvent) => {
-      if (!root.current!.contains(event.target as Node)) setOpen(false);
-    };
+    const leave = (event: PointerEvent) => setOpen(root.current!.contains(event.target as Node));
     document.addEventListener('keydown', close);
     document.addEventListener('pointerdown', leave);
     return () => {
