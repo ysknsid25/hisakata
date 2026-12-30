@@ -3,6 +3,8 @@ export const SITE_URL = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://loca
 
 /** アプリの名前 */
 export const APP_NAME = 'HISAKATA';
+/** Google Search Console の所有権の確認。公開される値で、消すと確認が外れる */
+export const GOOGLE_SITE_VERIFICATION = 'wuBTZscCcwpkiaH-NqVIhrcJFKRSzqtUzEnlOQGbVbw';
 /** 一覧の画面の名前。見出し・タイトル・メニューで同じものを使う */
 export const POEMS_TITLE = '百人一首一覧';
 /** 「覚えた」の印の説明 */

@@ -1,6 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
 import { PATHS, poemPath } from '../app/_lib/paths';
-import { HOME_TITLE } from '../app/_lib/site';
+import { GOOGLE_SITE_VERIFICATION, HOME_TITLE } from '../app/_lib/site';
 import { poems } from './poems';
 
 const NOINDEX = /noindex/;
@@ -21,6 +21,7 @@ test('スタート画面は、検索されることばのタイトルと説明�
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /百人一首/);
   expect(pathOf(await page.locator('link[rel="canonical"]').getAttribute('href'))).toBe(PATHS.home);
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  await expect(page.locator('meta[name="google-site-verification"]')).toHaveAttribute('content', GOOGLE_SITE_VERIFICATION);
 });
 
 for (const path of [PATHS.quiz, PATHS.result, PATHS.review]) {
