@@ -3,6 +3,10 @@ document.body.insertAdjacentHTML('afterbegin', `
   <header>
     <a href="/" aria-label="スタート画面に戻る">🎴</a>
     <a href="/" class="title">HISAKATA</a>
-    <a class="issues" href="https://github.com/ysknsid25/hisakata/issues" target="_blank" rel="noopener noreferrer" aria-label="機能の要望・不具合の報告（GitHub Issues）">GitHub</a>
+    <button type="button" class="menu-button" popovertarget="menu" aria-label="メニュー">☰</button>
+    <nav id="menu" popover aria-label="メニュー">
+      <a href="https://github.com/ysknsid25/hisakata/issues" target="_blank" rel="noopener noreferrer">機能追加・バグ報告</a>
+      <a href="/poems">百人一首一覧</a>
+    </nav>
   </header>
 `);

@@ -11,6 +11,7 @@ export const Default = meta.story({
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('link', { name: 'スタート画面に戻る' })).toHaveAttribute('href', PATHS.home);
     await expect(canvas.getByRole('link', { name: APP_NAME })).toHaveAttribute('href', PATHS.home);
+    await expect(canvas.getByRole('button', { name: 'メニュー' })).toBeVisible();
   },
 });
 

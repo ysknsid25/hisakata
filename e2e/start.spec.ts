@@ -11,13 +11,22 @@ test('スタート画面で、5問と10問を選べて、基金へ案内する',
   await expect(page.getByRole('radio', { name: `${questionCounts[0]}問` })).toBeChecked();
   await expect(page.getByRole('radio', { name: `${questionCounts[1]}問` })).not.toBeChecked();
   await expect(page.getByRole('link', { name: /ちはやふる基金/ })).toHaveAttribute('href', EXTERNAL_LINKS.chihayaFund);
-  await expect(page.getByRole('link', { name: /GitHub Issues/ })).toHaveAttribute('href', EXTERNAL_LINKS.issues);
 });
 
-test('スマホの幅では、GitHub のアイコンを出さない', async ({ page }) => {
+test('スマホの幅でも、ハンバーガーメニューから Issue と一覧へ移れる', async ({ page }) => {
   await page.setViewportSize(PHONE);
   await page.goto(PATHS.home);
-  await expect(page.getByRole('link', { name: /GitHub Issues/ })).toBeHidden();
+  const issues = page.getByRole('link', { name: '機能追加・バグ報告' });
+  const poems = page.getByRole('link', { name: '百人一首一覧' });
+  await expect(issues).toBeHidden();
+  await expect(poems).toBeHidden();
+
+  await page.getByRole('button', { name: 'メニュー' }).click();
+  await expect(issues).toHaveAttribute('href', EXTERNAL_LINKS.issues);
+  await expect(poems).toHaveAttribute('href', PATHS.poems);
+
+  await page.keyboard.press('Escape');
+  await expect(poems).toBeHidden();
 });
 
 test('選んだ問題数で出題する', async ({ page }) => {

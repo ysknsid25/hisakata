@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { PATHS } from '@/app/_lib/paths';
 import { APP_NAME } from '@/app/_lib/site';
 import { AppIcon } from '../atoms/app-icon';
-import { GitHubIssueLink } from '../atoms/github-issue-link';
+import { NavMenu } from '../molecules/nav-menu';
 
 const HOME_LINK = 'rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring';
 
@@ -16,10 +16,7 @@ export function Header() {
       <Link href={PATHS.home} className={`${HOME_LINK} mr-auto font-title text-2xl tracking-widest`}>
         {APP_NAME}
       </Link>
-      {/* スマホでは邪魔になるので出さない */}
-      <div className="hidden sm:block">
-        <GitHubIssueLink />
-      </div>
+      <NavMenu />
     </header>
   );
 }
