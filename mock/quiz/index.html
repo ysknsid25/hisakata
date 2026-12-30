@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>出題 | HISAKATA</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="quiz">
+    <p class="progress"></p>
+    <div class="timer" role="timer"></div>
+    <div class="mark"></div>
+    <div class="kami card"></div>
+    <div class="choices"></div>
+  </main>
+  <script src="/header.js"></script>
+  <script type="module">
+    const TIME_LIMIT_SECONDS = 10;
+    const MARK_MS = 1000;
+
+    const total = Number(sessionStorage.getItem('question-count'));
+    if (!total) location.replace('/');
+
+    const poems = await (await fetch('/poems.json')).json();
+    const phrases = list => list.map(phrase => `<span>${phrase}</span>`).join('');
+    const answers = [];
+    const find = selector => document.querySelector(selector);
+
+    // モックは固定の値で動かす。1 番から順に出し、誤りの札は次の番号の下の句にする
+    const ask = (index) => {
+      const poem = poems[index];
+      const wrong = poems[index + 1];
+      const choices = index % 2 === 0 ? [poem, wrong] : [wrong, poem];
+      let remaining = TIME_LIMIT_SECONDS;
+
+      find('.progress').textContent = `全${total}問中 ${index + 1}問目`;
+      find('.kami').innerHTML = phrases(poem.kamiNoKu);
+      find('.mark').innerHTML = '';
+      find('.timer').hidden = false;
+      find('.choices').replaceChildren(...choices.map((choice) => {
+        const card = Object.assign(document.createElement('button'), { type: 'button', className: 'card', innerHTML: phrases(choice.shimoNoKu) });
+        card.addEventListener('click', () => answer(choice === poem));
+        return card;
+      }));
+
+      const show = () => {
+        find('.timer').textContent = remaining;
+        find('.timer').setAttribute('aria-label', `残り${remaining}秒`);
+      };
+      const timer = setInterval(() => {
+        remaining -= 1;
+        show();
+        if (remaining === 0) answer(false);
+      }, 1000);
+      show();
+
+      const answer = (correct) => {
+        clearInterval(timer);
+        find('.timer').hidden = true;
+        for (const card of document.querySelectorAll('button.card')) card.disabled = true;
+        const shape = correct ? '<circle cx="12" cy="12" r="9"/>' : '<path d="M5 5 19 19M19 5 5 19"/>';
+        find('.mark').innerHTML = `<svg viewBox="0 0 24 24" role="img" aria-label="${correct ? '正解' : '不正解'}">${shape}</svg>`;
+        answers.push({ number: poem.number, correct });
+        setTimeout(() => {
+          if (answers.length < total) return ask(index + 1);
+          sessionStorage.setItem('answers', JSON.stringify(answers));
+          location.href = '/result';
+        }, MARK_MS);
+      };
+    };
+
+    ask(0);
+  </script>
+</body>
+</html>

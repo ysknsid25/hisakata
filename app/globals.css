@@ -20,6 +20,9 @@
   /* 大きなボタンの下の影。立体的にして、押せることを示す */
   --primary-shadow: #00552e;
   --destructive: light-dark(#dc2626, #f87171);
+  /* 答え合わせの色。丸つけと同じく、正解は赤、不正解は青 */
+  --correct: light-dark(#dc2626, #f87171);
+  --incorrect: light-dark(#2563eb, #60a5fa);
   /* かるたの紙と墨。実物の色なので、テーマで変えない */
   --card-paper: #ffffff;
   --card-ink: #09090b;
@@ -44,6 +47,8 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-hover: var(--primary-hover);
   --color-destructive: var(--destructive);
+  --color-correct: var(--correct);
+  --color-incorrect: var(--incorrect);
   --color-card-paper: var(--card-paper);
   --color-card-ink: var(--card-ink);
   --color-gold: var(--gold);

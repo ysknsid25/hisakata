@@ -8,11 +8,6 @@
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <header>
-    <a href="/" aria-label="スタート画面に戻る">🎴</a>
-    <a href="/" class="title">HISAKATA</a>
-    <a class="issues" href="https://github.com/ysknsid25/hisakata/issues" target="_blank" rel="noopener noreferrer" aria-label="機能の要望・不具合の報告（GitHub Issues）">GitHub</a>
-  </header>
   <main>
     <h1>百人一首を覚えよう</h1>
     <fieldset>
@@ -25,6 +20,7 @@
     <button type="button" class="start">スタート</button>
     <a class="fund" href="https://supporter.chihayafund.com/" target="_blank" rel="noopener noreferrer">もしよければ『ちはやふる基金』への寄付を何卒よろしくお願いします</a>
   </main>
+  <script src="/header.js"></script>
   <script>
     // 問題数は、次の画面が読めるようにブラウザの中だけに置く
     document.querySelector('.start').addEventListener('click', () => {

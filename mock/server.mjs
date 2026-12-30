@@ -32,9 +32,12 @@ const resolveFile = (rawPathname) => {
   return file.startsWith(root + sep) ? file : null;
 };
 
+// 歌のデータは、写しを作らずにアプリのものを配る
+const sharedFiles = { '/poems.json': join(root, '../app/_lib/poems.json') };
+
 createServer(async (req, res) => {
   const { pathname } = new URL(req.url ?? '/', 'http://localhost');
-  const file = resolveFile(pathname);
+  const file = sharedFiles[pathname] ?? resolveFile(pathname);
   if (!file) {
     res.writeHead(400).end();
     return;
