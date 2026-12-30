@@ -9,9 +9,14 @@ export const PATHS = {
   /** ブラウザが CSP の違反を報告する受け口 */
   cspReport: '/csp',
   health: '/api/health',
+  /** 覚えた歌を読み書きする API */
+  learned: '/api/learned',
   robots: '/robots.txt',
   sitemap: '/sitemap.xml',
 } as const;
 
 /** 1 首のページのパス */
 export const poemPath = (number: number) => `${PATHS.poems}/${number}`;
+
+/** 1 首の「覚えた」を付け外しする API のパス */
+export const learnedPath = (number: number | string) => `${PATHS.learned}/${number}`;

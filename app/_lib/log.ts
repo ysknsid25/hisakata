@@ -21,6 +21,8 @@ export const LOG_EVENT = {
   accountUpdated: 'user.account-updated',
   inputRejected: 'input.rejected',
   notFound: 'resource.not-found',
+  learnedAdded: 'learned.added',
+  learnedRemoved: 'learned.removed',
 } as const;
 
 /** 本文・Cookie・トークン・パスワードなど、漏れたら困る値は渡さない */

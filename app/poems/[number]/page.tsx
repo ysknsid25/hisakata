@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { PoemDetailScreen } from '../../_components/screens/poem-detail-screen';
 import { poemPath } from '../../_lib/paths';
-import { poemTitle } from '../../_lib/poem';
+import { findPoem, poemTitle } from '../../_lib/poem';
 import poems from '../../_lib/poems.json';
 
 type Props = { params: Promise<{ number: string }> };
@@ -16,7 +16,7 @@ export const generateStaticParams = () => poems.map(({ number }) => ({ number: S
 /** パスの番号の歌 */
 const poemOf = async ({ params }: Props) => {
   const { number } = await params;
-  return poems.find(poem => String(poem.number) === number) ?? notFound();
+  return findPoem(number) ?? notFound();
 };
 
 /** 歌ごとのタイトルと説明 */
