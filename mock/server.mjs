@@ -49,7 +49,8 @@ createServer(async (req, res) => {
     res.end(body);
   }
   catch {
-    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Not Found');
+    const notFound = await readFile(join(root, '404.html'));
+    res.writeHead(404, { 'Content-Type': contentTypes['.html'] }).end(notFound);
   }
 }).listen(port, '127.0.0.1', () => {
   console.log(`mock server: http://localhost:${port}`);
