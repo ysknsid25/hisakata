@@ -1,72 +1,3 @@
-<!-- template:start -->
-# 初回セットアップ（`setup/` があるあいだは、ほかの作業より先に行う）
-
-このリポジトリはテンプレートから作ったばかりです。次の順に進めてください。
-
-## 1. 依頼者に質問する
-
-推測で決めず、次の3つを質問してください。
-
-| 質問 | 値 | 変わること |
-| --- | --- | --- |
-| アプリ名 | 英小文字・数字・`-` の 3〜25 字 | `package.json`、`demo-<アプリ名>`（Emulator のプロジェクト ID）など |
-| 動かす先 | `firebase`（App Hosting）か `workers`（Cloudflare Workers、Wrangler） | 設定ファイル、依存、デプロイの手順 |
-| ログインを作るか | `yes` か `no` | ログインの画面と認証の層、Firebase Emulator（Java）、認証の Linter |
-
-ログインは、どちらの動かす先でも Firebase Auth（GitHub ログイン）です。
-
-## 2. ツールを入れる
-
-[mise](https://mise.jdx.dev/) がなければ、依頼者に確認してから入れます（`README.md` の「セットアップ」）。
-
-```sh
-mise trust
-mise install
-```
-
-## 3. 構成を適用する
-
-```sh
-node scripts/setup.ts --name <アプリ名> --platform <firebase|workers> --login <yes|no>
-```
-
-- 選んだ構成のファイルを適用し、`setup/`・`scripts/`・この節を消します。
-- npm の依存と `mise.toml` のツールを、その時点の最新にします。npm は `.npmrc` の `min-release-age` を守り、ほかの依存の `peerDependencies` が認めない版にはしません（止めた理由を表示するので、依頼者に伝えてください）。
-- `skills-lock.json` の skill を入れて、最新にします。Storybook の skill は、入れる Storybook の版に合わせます。
-
-## 4. インストールする
-
-```sh
-mise install          # 版が変わったので、もう一度
-sfw npm install
-npx playwright install chromium
-```
-
-skill の取得に失敗した場合や、あとで clone した環境では、`npx skills experimental_install` で `skills-lock.json` から復元できます。
-
-## 5. 確認する
-
-```sh
-npm run lint
-npm run typecheck
-npm run test:coverage
-npm run test:e2e
-npm run build
-```
-
-最新にした版で失敗したら、**勝手に版を戻さず**、何が失敗したかを依頼者に報告して相談してください（メジャー更新で壊れることがあります）。
-
-## 6. 動かす先とログインの準備をする
-
-アカウントやお金に関わる操作は、依頼者に確認してから行います。ログインの操作（`firebase login`・`wrangler login`）は、依頼者自身にしてもらってください。
-
-- `firebase` を選んだ場合: `docs/deploy.md`
-- `workers` を選んだ場合: `docs/deploy.md`（`cp .dev.vars.example .dev.vars` も行います）
-- ログインを作る場合: 上に加えて `docs/auth.md`
-
-最後に、`README.md` をこのアプリの内容に書き換え、この `AGENTS.md` にアプリのコンセプトや開発の進め方を足してください。
-<!-- template:end -->
-
 # 新機能を作る際
 
 まずは固定値のみで動作を確認するためのモック（`mock/`）を作成します。作成する過程の中で固まった仕様をそのまま e2e テストの期待値に落とし込みます。
@@ -208,3 +139,11 @@ For every change to how the UI looks (you create, change, or delete a component,
 
 - Verify changes with Hono CLI instead of a browser or curl: `npx hono request <path>`, `npx hono batch -` for flows. Run `npx hono --help` first.
 <!-- hono-cli:end -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

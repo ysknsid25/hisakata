@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: { default: 'template-app', template: '%s | template-app' },
+  title: { default: 'hisakata', template: '%s | hisakata' },
 };
 
 /** すべての画面の枠組み */

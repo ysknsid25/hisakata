@@ -1,25 +1,4 @@
-# template-app
-
-<!-- template:start -->
-Next.js（App Router）をベースに、API を Hono で書くアプリのテンプレートです。
-
-## 使い方
-
-このテンプレートからリポジトリを作り、AI エージェントに「セットアップして」と依頼します。手順は `AGENTS.md` の「初回セットアップ」にあります。手で行う場合は、下の「セットアップ」で mise を入れてから、次を実行します。
-
-```sh
-node scripts/setup.ts --name <アプリ名> --platform <firebase|workers> --login <yes|no>
-```
-
-| | `--login no` | `--login yes` |
-| --- | --- | --- |
-| `--platform firebase` | App Hosting の設定 | 左に加えて、`firebase-admin` を使う認証、Auth Emulator |
-| `--platform workers` | OpenNext と Wrangler の設定 | 左に加えて、`jose` と REST API を使う認証、Auth Emulator |
-
-`setup/` に構成ごとのファイルがあり、初期化で適用して消します。初期化は、依存とツールの版をその時点の最新にします。
-
-テンプレート自体の版を上げるときは、`node scripts/setup.ts --update-only` を実行してから、4構成すべてで初期化と確認をしてください。
-<!-- template:end -->
+# hisakata
 
 ## 含まれるもの
 

@@ -2,5 +2,5 @@ import { expect, test } from '@playwright/test';
 
 test('トップページを開ける', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1, name: 'template-app' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'hisakata' })).toBeVisible();
 });
