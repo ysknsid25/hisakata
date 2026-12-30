@@ -7,3 +7,6 @@ export type QuestionCount = (typeof questionCounts)[number];
 
 /** 1 問の制限時間（秒） */
 export const answerTimeLimitSeconds = 10;
+
+/** 褒め言葉を分ける、正解の割合の下限。great 以上が「すごい」、good 以上が「あとすこし」 */
+export const praiseRatios = { great: 0.8, good: 0.5 } as const;
