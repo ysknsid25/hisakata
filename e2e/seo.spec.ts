@@ -1,6 +1,7 @@
 import { expect, type Page, test } from '@playwright/test';
-import { PATHS } from '../app/_lib/paths';
+import { PATHS, poemPath } from '../app/_lib/paths';
 import { HOME_TITLE } from '../app/_lib/site';
+import { poems } from './poems';
 
 const NOINDEX = /noindex/;
 
@@ -36,8 +37,8 @@ test('robots.txt は、すべてを許可して sitemap を案内する', async 
   expect(pathOf(/^Sitemap: (.+)$/m.exec(robots)?.[1] ?? null)).toBe(PATHS.sitemap);
 });
 
-test('sitemap には、スタート画面と一覧を載せる', async ({ request }) => {
+test('sitemap には、スタート画面と一覧と各首を載せる', async ({ request }) => {
   const sitemap = await (await request.get(PATHS.sitemap)).text();
   const paths = [...sitemap.matchAll(/<loc>(.+?)<\/loc>/g)].map(([, url]) => pathOf(url ?? null));
-  expect(paths).toEqual([PATHS.home, PATHS.poems]);
+  expect(paths).toEqual([PATHS.home, PATHS.poems, ...poems.map(({ number }) => poemPath(number))]);
 });

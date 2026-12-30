@@ -11,30 +11,35 @@ type Props = {
   shimoNoKuKana: readonly string[];
   translation: string;
   explanation: string;
+  /** 番号とよみ人の見出しの深さ。この部品が画面の主役のときは 1 */
+  headingLevel?: 1 | 2;
 };
 
 /** 見出しの付いた文章 */
-const Section = ({ title, children }: { title: string; children: string }) => (
+const Section = ({ heading: Heading, title, children }: { heading: 'h2' | 'h3'; title: string; children: string }) => (
   <section className="grid gap-1 justify-self-stretch">
-    <h3 className="m-0 border-l-4 border-primary pl-2 font-bold">{title}</h3>
+    <Heading className="m-0 border-l-4 border-primary pl-2 font-bold">{title}</Heading>
     <p className="m-0 leading-loose">{children}</p>
   </section>
 );
 
 /** 1 首の札と解説。縦書きは右から読むので、上の句を右に置く */
-export function PoemExplanation({ number, poet, poetKana, kamiNoKu, shimoNoKu, kamiNoKuKana, shimoNoKuKana, translation, explanation }: Props) {
+export function PoemExplanation({ number, poet, poetKana, kamiNoKu, shimoNoKu, kamiNoKuKana, shimoNoKuKana, translation, explanation, headingLevel = 2 }: Props) {
+  const Heading = `h${headingLevel}` as const;
+  const sectionHeading = headingLevel === 1 ? 'h2' : 'h3';
+
   return (
     <article className="mx-auto grid max-w-md grid-cols-[minmax(0,1fr)] justify-items-center gap-4">
-      <h2 className="m-0 text-lg font-bold">
+      <Heading className="m-0 text-lg font-bold">
         {`${number}番 `}
         <RubyText text={poet} kana={poetKana} />
-      </h2>
+      </Heading>
       <div className="flex w-full flex-row-reverse justify-center gap-3">
         <KarutaCard phrases={kamiNoKu} readings={kamiNoKuKana} />
         <KarutaCard phrases={shimoNoKu} readings={shimoNoKuKana} />
       </div>
-      <Section title="現代語訳">{translation}</Section>
-      <Section title="解説">{explanation}</Section>
+      <Section heading={sectionHeading} title="現代語訳">{translation}</Section>
+      <Section heading={sectionHeading} title="解説">{explanation}</Section>
     </article>
   );
 }

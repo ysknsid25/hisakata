@@ -12,3 +12,6 @@ export const PATHS = {
   robots: '/robots.txt',
   sitemap: '/sitemap.xml',
 } as const;
+
+/** 1 首のページのパス */
+export const poemPath = (number: number) => `${PATHS.poems}/${number}`;

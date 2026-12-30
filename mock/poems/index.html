@@ -18,7 +18,7 @@
   <script type="module">
     const poems = await (await fetch('/poems.json')).json();
     document.querySelector('.poems').innerHTML = poems.map(({ number, poet, kamiNoKu, shimoNoKu }) =>
-      `<li><p>${number}番 ${poet}</p><p>${kamiNoKu.join(' ')}</p><p>${shimoNoKu.join(' ')}</p></li>`).join('');
+      `<li><a href="/poems/${number}"><p>${number}番 ${poet}</p><p>${kamiNoKu.join(' ')}</p><p>${shimoNoKu.join(' ')}</p></a></li>`).join('');
   </script>
 </body>
 </html>

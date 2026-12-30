@@ -20,6 +20,9 @@ const contentTypes = {
 };
 
 // 本番の Next.js と URL を揃えるため、/stacks/demo は mock/stacks/demo/index.html を返し、末尾スラッシュへのリダイレクトはしない
+// 本番の generateStaticParams と同じく、1〜100 番だけを 1 枚の画面で返す
+const POEM_PATH = /^\/poems\/([1-9]\d?|100)$/;
+
 const resolveFile = (rawPathname) => {
   let pathname;
   try {
@@ -28,6 +31,7 @@ const resolveFile = (rawPathname) => {
   catch {
     return null;
   }
+  if (POEM_PATH.test(pathname)) return join(root, 'poems/detail.html');
   const relative = extname(pathname) ? pathname : join(pathname, 'index.html');
   const file = normalize(join(root, relative));
   return file.startsWith(root + sep) ? file : null;

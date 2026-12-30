@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import { poemPath } from '@/app/_lib/paths';
 import { POEMS_TITLE } from '@/app/_lib/site';
 import poems from '@/app/_lib/poems.json';
 import { PageHeading } from '../atoms/page-heading';
@@ -19,13 +21,16 @@ export function PoemListScreen() {
       <PageHeading>{POEMS_TITLE}</PageHeading>
       <ol className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(100%,18rem),1fr))] gap-4 p-0">
         {poems.map(({ number, poet, poetKana, kamiNoKu, shimoNoKu, kamiNoKuKana, shimoNoKuKana }) => (
-          <li key={number} className="rounded-xl border border-border p-4">
-            <p className="m-0 mb-4 text-sm font-bold text-muted-foreground">
-              {`${number}番 `}
-              <RubyText text={poet} kana={poetKana} />
-            </p>
-            <Line phrases={kamiNoKu} readings={kamiNoKuKana} />
-            <Line phrases={shimoNoKu} readings={shimoNoKuKana} />
+          <li key={number} className="grid">
+            {/* 100 件を先読みすると、そのぶんリクエストが増える */}
+            <Link href={poemPath(number)} prefetch={false} className="rounded-xl border border-border p-4 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring">
+              <p className="m-0 mb-4 text-sm font-bold text-muted-foreground">
+                {`${number}番 `}
+                <RubyText text={poet} kana={poetKana} />
+              </p>
+              <Line phrases={kamiNoKu} readings={kamiNoKuKana} />
+              <Line phrases={shimoNoKu} readings={shimoNoKuKana} />
+            </Link>
           </li>
         ))}
       </ol>
