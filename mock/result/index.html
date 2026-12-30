@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>結果 | HISAKATA</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <p class="score"></p>
+    <p class="praise"></p>
+    <button type="button" class="start">復習する</button>
+    <button type="button" class="retry" aria-label="もう一度" title="もう一度">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 3v5h5"/></svg>
+    </button>
+    <p>みんなに自慢しよう！</p>
+    <div class="share">
+      <a class="x" target="_blank" rel="noopener noreferrer" aria-label="X でみんなに自慢する">X</a>
+      <a class="bluesky" target="_blank" rel="noopener noreferrer" aria-label="Bluesky でみんなに自慢する">🦋</a>
+    </div>
+    <a class="fund" href="https://supporter.chihayafund.com/" target="_blank" rel="noopener noreferrer">もしよければ『ちはやふる基金』への寄付を何卒よろしくお願いします</a>
+  </main>
+  <script src="/header.js"></script>
+  <script>
+    const answers = JSON.parse(sessionStorage.getItem('answers') ?? 'null');
+    if (!answers) location.replace('/');
+    else {
+      const find = selector => document.querySelector(selector);
+      const total = answers.length;
+      const correct = answers.filter(answer => answer.correct).length;
+      const ratio = correct / total;
+
+      find('.score').textContent = `${total}問中${correct}問正解`;
+      find('.praise').textContent = ratio >= 0.8 ? 'すごい！' : ratio >= 0.5 ? 'あとすこし！' : 'もう少し頑張ろう';
+      find('.start').addEventListener('click', () => { location.href = '/review'; });
+      // 問題数は残したまま、もう一度出題する
+      find('.retry').addEventListener('click', () => { location.href = '/quiz'; });
+
+      const text = `#HISAKATA で ${total}問中${correct}問正解だったよ！みんなもかるたを覚えよう！`;
+      const appUrl = `${location.origin}/`;
+      find('.x').href = `https://x.com/intent/post?${new URLSearchParams({ text, url: appUrl })}`;
+      find('.bluesky').href = `https://bsky.app/intent/compose?${new URLSearchParams({ text: `${text} ${appUrl}` })}`;
+
+      // 紙吹雪は、出るか出ないかが分かればよい
+      if (ratio >= 0.8) {
+        const colors = ['#674196', '#e6b422', '#e95464'];
+        const pieces = Array.from({ length: 80 }, (_, i) =>
+          `<span style="left:${Math.random() * 100}%;background:${colors[i % colors.length]};animation-delay:${Math.random() * 2}s"></span>`);
+        document.body.insertAdjacentHTML('beforeend', `<div class="confetti" data-testid="confetti" aria-hidden="true">${pieces.join('')}</div>`);
+      }
+    }
+  </script>
+</body>
+</html>

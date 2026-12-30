@@ -31,3 +31,15 @@ main.quiz { gap: 8px; padding-block: 8px; }
 .mark:empty, .timer[hidden] { display: none; }
 .mark [aria-label="正解"] { stroke: light-dark(#dc2626, #f87171); }
 .mark [aria-label="不正解"] { stroke: light-dark(#2563eb, #60a5fa); }
+
+/* 結果 */
+.score { margin: 0; font-size: 1.5rem; font-weight: bold; }
+.praise { margin: 0; color: var(--primary); font-size: 2rem; font-weight: bold; }
+.retry { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid #8886; border-radius: 50%; background: Canvas; color: inherit; cursor: pointer; }
+.retry svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.share { display: flex; gap: 16px; }
+.share a { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid #8886; border-radius: 50%; color: inherit; font-weight: bold; text-decoration: none; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.confetti span { position: absolute; top: -16px; width: 7px; height: 12px; animation: fall 3s linear forwards; }
+@keyframes fall { to { transform: translateY(105vh) rotate(720deg); } }
+@media (prefers-reduced-motion: reduce) { .confetti { display: none; } }
