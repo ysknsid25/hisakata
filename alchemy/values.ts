@@ -4,3 +4,6 @@
 export const questionCounts = [5, 10] as const;
 
 export type QuestionCount = (typeof questionCounts)[number];
+
+/** 1 問の制限時間（秒） */
+export const answerTimeLimitSeconds = 10;
