@@ -20,3 +20,11 @@ export const TimeUp = meta.story({
     await expect(canvas.getByRole('timer', { name: '残り0秒' })).toBeVisible();
   },
 });
+
+export const WithoutHandler = meta.story({
+  args: { seconds: 2, onTimeUp: undefined },
+  /** 通知先がなくても、0 秒まで数えることを確かめる */
+  play: async ({ canvas }) => {
+    await waitFor(() => expect(canvas.getByRole('timer', { name: '残り0秒' })).toBeVisible(), { timeout: 4000 });
+  },
+});

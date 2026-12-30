@@ -14,17 +14,21 @@ export function Countdown({ seconds = alchemist.values.answerTimeLimitSeconds, o
   const [remaining, setRemaining] = useState(seconds);
   const timeUp = useEffectEvent(() => onTimeUp?.());
 
+  /** 1 秒ずつ引くのではなく、始めてからの時間で数える。タブを裏に回して遅れても、残りはずれない */
   useEffect(() => {
-    if (remaining <= 0) {
+    const startedAt = Date.now();
+    const timer = setInterval(() => {
+      const left = Math.max(seconds - Math.floor((Date.now() - startedAt) / TICK_MS), 0);
+      setRemaining(left);
+      if (left > 0) return;
+      clearInterval(timer);
       timeUp();
-      return;
-    }
-    const timer = setTimeout(() => setRemaining(remaining - 1), TICK_MS);
-    return () => clearTimeout(timer);
-  }, [remaining]);
+    }, TICK_MS);
+    return () => clearInterval(timer);
+  }, [seconds]);
 
   return (
-    <div role="timer" aria-label={`残り${remaining}秒`} className="relative grid size-20 place-items-center">
+    <div role="timer" aria-label={`残り${remaining}秒`} className="relative grid size-14 place-items-center">
       <svg viewBox="0 0 40 40" aria-hidden="true" className="absolute inset-0 -rotate-90">
         <circle cx="20" cy="20" r="18" fill="none" strokeWidth="3" className="stroke-muted" />
         <circle
@@ -39,7 +43,7 @@ export function Countdown({ seconds = alchemist.values.answerTimeLimitSeconds, o
           className="stroke-primary transition-[stroke-dashoffset] duration-1000 ease-linear motion-reduce:transition-none"
         />
       </svg>
-      <span className="text-3xl font-bold tabular-nums">{remaining}</span>
+      <span className="text-2xl font-bold tabular-nums">{remaining}</span>
     </div>
   );
 }

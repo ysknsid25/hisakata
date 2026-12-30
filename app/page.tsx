@@ -1,8 +1,6 @@
-/** トップページ */
+import { StartScreen } from './_components/screens/start-screen';
+
+/** スタート画面 */
 export default function TopPage() {
-  return (
-    <main className="grid place-items-center px-4 py-12">
-      <h1 className="text-xl">hisakata</h1>
-    </main>
-  );
+  return <StartScreen />;
 }

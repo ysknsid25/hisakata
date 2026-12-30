@@ -9,12 +9,12 @@ type Props = {
   onSelect?: () => void;
 };
 
-const CARD = 'flex aspect-[5/7] w-40 min-w-0 shrink justify-center rounded-md border-8 border-primary bg-card-paper px-1 py-4 text-card-ink shadow-md';
+const CARD = 'flex h-[clamp(12rem,30svh,14rem)] w-40 min-w-0 max-w-full shrink justify-center rounded-md border-8 border-primary bg-card-paper px-1 py-2 text-card-ink shadow-md';
 
 /** 百人一首の札。歌は筆文字の縦書きにする */
 export function KarutaCard({ phrases, readings, onSelect }: Props) {
   const text = (
-    <span className="block font-brush text-[clamp(1rem,5.5vw,1.25rem)] leading-[2] [writing-mode:vertical-rl]">
+    <span className="block font-brush text-[clamp(1rem,min(5.5vw,2.8svh),1.25rem)] leading-[2] [writing-mode:vertical-rl]">
       {phrases.map((phrase, index) => (
         /* 行を少しずつ下げて、札の書き方に寄せる */
         <span key={phrase} className="block" style={{ paddingInlineStart: `${index * 0.5}em` }}>

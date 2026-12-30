@@ -5,7 +5,7 @@ export function AnswerMark({ correct }: { correct: boolean }) {
       viewBox="0 0 24 24"
       role="img"
       aria-label={correct ? '正解' : '不正解'}
-      className={`size-16 fill-none ${correct ? 'stroke-correct' : 'stroke-incorrect'}`}
+      className={`size-14 fill-none ${correct ? 'stroke-correct' : 'stroke-incorrect'}`}
       strokeWidth="4"
       strokeLinecap="round"
     >
