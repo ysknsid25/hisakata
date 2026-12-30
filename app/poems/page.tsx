@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { LearnedProvider } from '../_components/molecules/learned-provider';
 import { PoemListScreen } from '../_components/screens/poem-list-screen';
 import { PATHS } from '../_lib/paths';
 import { POEMS_TITLE } from '../_lib/site';
@@ -11,5 +12,5 @@ export const metadata: Metadata = {
 
 /** 一覧の画面 */
 export default function PoemsPage() {
-  return <PoemListScreen />;
+  return <LearnedProvider><PoemListScreen /></LearnedProvider>;
 }

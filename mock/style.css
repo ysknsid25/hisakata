@@ -75,3 +75,13 @@ main.list { max-width: 80rem; }
 .detail .card { direction: ltr; text-align: left; }
 .pager a { color: inherit; font-size: 2rem; text-decoration: none; padding: 0 16px; }
 .poems a { display: block; color: inherit; text-decoration: none; }
+
+/* 覚えた */
+.learned { display: inline-flex; position: relative; }
+.detail h1, .review h2 { justify-self: stretch; }
+.detail > .learned, .review > .learned { justify-self: end; margin-block: -56px 0; }
+.learned input { width: 24px; height: 24px; accent-color: var(--primary); }
+.learned .hint { display: none; position: absolute; right: 0; bottom: 100%; white-space: nowrap; font-size: 0.75rem; padding: 4px 8px; background: CanvasText; color: Canvas; border-radius: 6px; }
+.learned:hover .hint, .learned:focus-within .hint { display: block; }
+.poems li { position: relative; }
+.poems .learned { position: absolute; top: 12px; right: 12px; }

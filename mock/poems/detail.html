@@ -22,6 +22,7 @@
   </main>
   <script src="/header.js"></script>
   <script type="module">
+    import { learnedCheckbox } from '/learned.js';
     const poems = await (await fetch('/poems.json')).json();
     const find = selector => document.querySelector(selector);
     const phrases = list => list.map(phrase => `<span>${phrase}</span>`).join('');
@@ -30,6 +31,7 @@
     document.title = `${poem.number}番 ${poem.poet}「${poem.kamiNoKu[0]}」の意味 | HISAKATA`;
     find('link[rel="canonical"]').href = `/poems/${poem.number}`;
     find('h1').textContent = `${poem.number}番 ${poem.poet}`;
+    find('h1').after(learnedCheckbox(poem.number));
     find('.kami').innerHTML = phrases(poem.kamiNoKu);
     find('.shimo').innerHTML = phrases(poem.shimoNoKu);
     find('.translation').textContent = poem.translation;

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { LearnedProvider } from '../../_components/molecules/learned-provider';
 import { PoemDetailScreen } from '../../_components/screens/poem-detail-screen';
 import { poemPath } from '../../_lib/paths';
 import { findPoem, poemTitle } from '../../_lib/poem';
@@ -31,5 +32,5 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 /** 1 首の画面 */
 export default async function PoemPage(props: Props) {
-  return <PoemDetailScreen poem={await poemOf(props)} />;
+  return <LearnedProvider><PoemDetailScreen poem={await poemOf(props)} /></LearnedProvider>;
 }

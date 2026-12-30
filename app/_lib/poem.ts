@@ -1,4 +1,4 @@
-import poems from './poems.json';
+import poems from './poems.json' with { type: 'json' };
 import { APP_NAME } from './site';
 
 /** パスの番号に当たる歌。「01」のような別の書き方は、当たらないことにする */

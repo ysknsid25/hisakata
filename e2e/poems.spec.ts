@@ -20,7 +20,7 @@ test('メニューから一覧を開くと、100 首が番号順に並ぶ', asyn
   const items = page.getByRole('main').getByRole('listitem');
   await expect(items).toHaveCount(poems.length);
   for (const index of [0, poems.length - 1]) {
-    await expect.poll(() => plainText(items.nth(index))).toBe(entry(poems[index]!));
+    await expect.poll(() => plainText(items.nth(index).getByRole('link'))).toBe(entry(poems[index]!));
   }
 });
 

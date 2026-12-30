@@ -23,6 +23,7 @@ export const LOG_EVENT = {
   notFound: 'resource.not-found',
   learnedAdded: 'learned.added',
   learnedRemoved: 'learned.removed',
+  learnedSyncFailed: 'learned.sync-failed',
 } as const;
 
 /** 本文・Cookie・トークン・パスワードなど、漏れたら困る値は渡さない */

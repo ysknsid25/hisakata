@@ -1,5 +1,6 @@
 import { RubyText } from '../atoms/ruby-text';
 import { KarutaCard } from './karuta-card';
+import { LearnedToggle } from './learned-provider';
 
 type Props = {
   number: number;
@@ -30,10 +31,16 @@ export function PoemExplanation({ number, poet, poetKana, kamiNoKu, shimoNoKu, k
 
   return (
     <article className="mx-auto grid max-w-md grid-cols-[minmax(0,1fr)] justify-items-center gap-4">
-      <Heading className="m-0 text-lg font-bold">
-        {`${number}番 `}
-        <RubyText text={poet} kana={poetKana} />
-      </Heading>
+      {/* 長いよみ人の名前が印に重ならないように、左右を同じだけ空ける */}
+      <div className="relative justify-self-stretch px-8 text-center">
+        <Heading className="m-0 text-lg font-bold text-balance">
+          {`${number}番 `}
+          <RubyText text={poet} kana={poetKana} />
+        </Heading>
+        <div className="absolute top-0 right-0">
+          <LearnedToggle number={number} />
+        </div>
+      </div>
       <div className="flex w-full flex-row-reverse justify-center gap-3">
         <KarutaCard phrases={kamiNoKu} readings={kamiNoKuKana} />
         <KarutaCard phrases={shimoNoKu} readings={shimoNoKuKana} />
