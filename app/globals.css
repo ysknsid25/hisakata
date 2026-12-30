@@ -21,6 +21,10 @@
   /* かるたの紙と墨。実物の色なので、テーマで変えない */
   --card-paper: #ffffff;
   --card-ink: #09090b;
+  /* 目立たせたいところの金色 */
+  --gold: #e6b422;
+  /* 緑の上の文字に使う明るい金色。大きな太字で読める明るさにする */
+  --gold-bright: #ffd54a;
 
   &:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
   &:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
@@ -40,6 +44,8 @@
   --color-destructive: var(--destructive);
   --color-card-paper: var(--card-paper);
   --color-card-ink: var(--card-ink);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
 
   /* 本文は明朝体。筆文字は短歌だけ、欧文の見出しはアプリ名だけに使う */
   --font-sans: var(--font-shippori), serif;
