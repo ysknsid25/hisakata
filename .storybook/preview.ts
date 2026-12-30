@@ -1,4 +1,5 @@
 import { definePreview } from '@storybook/nextjs-vite';
+import { FONT_VARIABLES } from '../app/_components/foundations/fonts';
 import '../app/globals.css';
 import addonA11y from '@storybook/addon-a11y';
 
@@ -12,6 +13,9 @@ const applyTheme = (theme: string) => {
     ?? document.head.appendChild(Object.assign(document.createElement('meta'), { name: 'color-scheme' }));
   meta.content = theme;
 };
+
+/** アプリの layout.tsx と同じく、<html> にフォントを付ける */
+document.documentElement.classList.add(...FONT_VARIABLES);
 
 export default definePreview({
   globalTypes: {
