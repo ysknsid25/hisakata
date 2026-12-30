@@ -11,3 +11,4 @@ const meta = preview.meta({
 export const Primary = meta.story({});
 export const Outline = meta.story({ args: { variant: 'outline', children: 'キャンセル' } });
 export const Disabled = meta.story({ args: { disabled: true } });
+export const Large = meta.story({ args: { size: 'lg', children: 'スタート' } });

@@ -5,13 +5,20 @@ const VARIANTS = {
   outline: 'border border-input bg-background text-foreground hover:bg-muted',
 } as const;
 
+const SIZES = {
+  md: 'h-9 rounded-md px-4',
+  /** 画面の主役になるボタン（スタートなど） */
+  lg: 'h-14 rounded-full px-16 text-xl',
+} as const;
+
 export type ButtonVariant = keyof typeof VARIANTS;
+export type ButtonSize = keyof typeof SIZES;
 
-const BASE = 'inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-4 font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50';
+const BASE = 'inline-flex items-center justify-center gap-1.5 whitespace-nowrap font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50';
 
-type Props = ComponentProps<'button'> & { variant?: ButtonVariant };
+type Props = ComponentProps<'button'> & { variant?: ButtonVariant; size?: ButtonSize };
 
 /** アプリの共通のボタン */
-export function Button({ variant = 'primary', type = 'button', className = '', ...props }: Props) {
-  return <button type={type} className={`${BASE} ${VARIANTS[variant]} ${className}`} {...props} />;
+export function Button({ variant = 'primary', size = 'md', type = 'button', className = '', ...props }: Props) {
+  return <button type={type} className={`${BASE} ${SIZES[size]} ${VARIANTS[variant]} ${className}`} {...props} />;
 }
