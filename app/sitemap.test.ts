@@ -4,6 +4,6 @@ import poems from './_lib/poems.json';
 import { SITE_URL } from './_lib/site';
 import sitemap from './sitemap';
 
-test('スタート画面と一覧と各首を、本番の URL で載せる', () => {
-  expect(sitemap()).toEqual([PATHS.home, PATHS.poems, ...poems.map(({ number }) => poemPath(number))].map(path => ({ url: new URL(path, SITE_URL).href })));
+test('スタート画面と一覧と決まり字一覧と各首を、本番の URL で載せる', () => {
+  expect(sitemap()).toEqual([PATHS.home, PATHS.poems, PATHS.kimariji, ...poems.map(({ number }) => poemPath(number))].map(path => ({ url: new URL(path, SITE_URL).href })));
 });

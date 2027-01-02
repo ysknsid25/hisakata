@@ -2,7 +2,7 @@ import { expect, waitFor } from 'storybook/test';
 import preview from '../../../.storybook/preview';
 import { EXTERNAL_LINKS } from '../../_lib/links';
 import { PATHS } from '../../_lib/paths';
-import { POEMS_TITLE } from '../../_lib/site';
+import { KIMARIJI_TITLE, POEMS_TITLE } from '../../_lib/site';
 import { NavMenu } from './nav-menu';
 
 const meta = preview.meta({ component: NavMenu });
@@ -23,6 +23,7 @@ export const Open = meta.story({
     await expect(issues).toHaveAttribute('href', EXTERNAL_LINKS.issues);
     await expect(issues).toHaveAttribute('rel', 'noopener noreferrer');
     await expect(canvas.getByRole('link', { name: POEMS_TITLE })).toHaveAttribute('href', PATHS.poems);
+    await expect(canvas.getByRole('link', { name: KIMARIJI_TITLE })).toHaveAttribute('href', PATHS.kimariji);
   },
 });
 
