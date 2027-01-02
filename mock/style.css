@@ -98,11 +98,12 @@ main.list { max-width: 80rem; }
 .exclude button { border: 0; background: none; color: inherit; font-size: 1.25rem; cursor: pointer; }
 .exclude [popover] { max-width: 14rem; padding: 8px; border-radius: 8px; }
 
-/* 観戦モード。枚数と検索は動かさず、札の部分だけをスクロールする */
+/* 観戦モード。枚数と検索は上に固定し、スマホでスクロールしている間だけ固定をやめる */
 .spectate-page { display: flex; flex-direction: column; height: 100dvh; }
-main.spectate { display: flex; flex-direction: column; flex: 1; gap: 0; min-height: 0; width: 100%; max-width: 80rem; padding: 0; }
+main.spectate { position: relative; display: flex; flex-direction: column; flex: 1; gap: 0; min-height: 0; width: 100%; max-width: 80rem; padding: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.board { display: grid; justify-items: stretch; gap: 8px; padding: 8px 16px; border-bottom: 1px solid #8884; }
+.scroller { flex: 1; min-height: 0; overflow-y: auto; }
+.board { position: sticky; top: 0; z-index: 1; background: Canvas; display: grid; justify-items: stretch; gap: 8px; padding: 8px 16px; border-bottom: 1px solid #8884; }
 .scores { display: flex; justify-content: space-between; align-items: center; }
 .scores output { display: block; color: var(--primary); font-size: 3rem; font-weight: bold; line-height: 1; }
 .difference { margin: 0 0 4px; }
@@ -112,7 +113,11 @@ main.spectate { display: flex; flex-direction: column; flex: 1; gap: 0; min-heig
 .switch.views { grid-template-columns: repeat(3, 1fr); width: auto; }
 .views label { font-size: 0.875rem; white-space: nowrap; }
 .views input { position: absolute; opacity: 0; }
-.deck { flex: 1; min-height: 0; overflow-y: auto; padding: 16px; }
+.board.scrolling { position: relative; }
+.float { position: absolute; top: 8px; left: 50%; z-index: 2; display: flex; align-items: baseline; gap: 20px; padding: 4px 24px; border: 1px solid #8886; border-radius: 999px; background: Canvas; color: var(--primary); font-size: 1.75rem; font-weight: bold; box-shadow: 0 2px 8px #0004; transform: translateX(-50%); pointer-events: none; }
+.float[hidden] { display: none; }
+.float span:nth-child(2) { color: #71717a; font-size: 1.125rem; }
+.deck { padding: 16px; }
 .deck ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr)); align-content: start; gap: 20px 12px; margin: 0; padding: 0; list-style: none; }
 .deck li { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; }
 .take { width: 100%; max-width: 160px; }

@@ -4,6 +4,7 @@ import { APP_NAME, SPECTATE_TITLE } from '../app/_lib/site';
 import {
   CLEAR_LABEL,
   differenceLabel,
+  FLOAT_LABEL,
   KARAFUDA_LABEL,
   NOT_FOUND_MESSAGE,
   RESET_LABEL,
@@ -148,7 +149,7 @@ test('読み込み直すと、記録はすべて消える', async ({ page }) => 
   await expect(cards(page)).toHaveCount(poems.length);
 });
 
-test('狭いスマホでも横にはみ出さず、札をスクロールしても検索は動かない', async ({ page }) => {
+test('狭い画面でも横にはみ出さず、指を使わない端末では、札をスクロールしても検索は動かない', async ({ page }) => {
   await page.setViewportSize(NARROW);
   await page.goto(PATHS.spectate);
   await expect(cards(page)).toHaveCount(poems.length);
@@ -163,4 +164,25 @@ test('狭いスマホでも横にはみ出さず、札をスクロールして�
   await expect(cards(page).last()).toBeInViewport();
   expect(await search(page).boundingBox()).toEqual(before);
   expect(await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight])).toEqual([NARROW.width, NARROW.height]);
+});
+
+test.describe('スマホ', () => {
+  test.use({ viewport: NARROW, hasTouch: true, isMobile: true });
+
+  test('指でスクロールしている間は枚数だけを出し、止まると元の表示に戻る', async ({ page }) => {
+    await page.goto(PATHS.spectate);
+    await record(page, first, 'left');
+    const float = page.getByRole('group', { name: FLOAT_LABEL, exact: true });
+    await expect(float).toHaveCount(0);
+
+    await cards(page).first().dispatchEvent('touchstart');
+    await cards(page).first().dispatchEvent('touchmove');
+    await cards(page).nth(20).scrollIntoViewIfNeeded();
+    /* 左の枚数・差・右の枚数の数字だけ */
+    await expect(float).toHaveText('110');
+    await expect(search(page)).not.toBeInViewport();
+
+    await expect(float).toHaveCount(0);
+    await expect(search(page)).toBeInViewport();
+  });
 });

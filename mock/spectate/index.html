@@ -12,6 +12,8 @@
 <body class="spectate-page">
   <main class="spectate">
     <h1 class="sr-only">観戦モード</h1>
+    <div class="float" role="group" aria-label="枚数" hidden></div>
+    <div class="scroller">
     <div class="board">
       <div class="scores">
         <div>左<output aria-label="左が取った枚数"></output></div>
@@ -26,6 +28,7 @@
       <div class="switch views"></div>
     </div>
     <div class="deck"></div>
+    </div>
   </main>
   <script src="/header.js"></script>
   <script type="module">
@@ -35,6 +38,9 @@
     const NAMES = { left: '左', right: '右' };
     const KARAFUDA = 'karafuda';
     const VIEWS = { remaining: '残り', taken: '取った', [KARAFUDA]: '空札' };
+    // タッチで操作するスマホ。横向きも含み、タブレットは含まない
+    const PHONE_QUERY = '(pointer: coarse) and (max-width: 599px), (pointer: coarse) and (max-height: 599px)';
+    const SCROLL_IDLE_MS = 1000;
 
     const poems = await loadPoems();
     const search = document.querySelector('input[type=search]');
@@ -127,7 +133,29 @@
         return element('label', {}, input, `${name} ${counts[key]}枚`);
       }));
       deck.replaceChildren(content(search.value.trim()));
+      float.replaceChildren(...[left, Math.abs(left - right), right].map(count => element('span', { textContent: count })));
     };
+
+    // 指でスクロールしている間は上部の固定をやめ、大きな数字が画面の外に出たら枚数だけを浮かせる
+    const scroller = document.querySelector('.scroller');
+    const board = document.querySelector('.board');
+    const scores = document.querySelector('.scores');
+    const float = document.querySelector('.float');
+    let dragged = false;
+    let idleTimer;
+    const restore = () => {
+      board.classList.remove('scrolling');
+      float.hidden = true;
+    };
+    scroller.addEventListener('touchstart', () => dragged = false, { passive: true });
+    scroller.addEventListener('touchmove', () => dragged = true, { passive: true });
+    scroller.addEventListener('scroll', () => {
+      if (!dragged || !matchMedia(PHONE_QUERY).matches) return;
+      board.classList.add('scrolling');
+      float.hidden = scroller.scrollTop < scores.offsetTop + scores.offsetHeight;
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(restore, SCROLL_IDLE_MS);
+    });
 
     search.addEventListener('input', render);
     document.querySelector('.undo').addEventListener('click', () => {
