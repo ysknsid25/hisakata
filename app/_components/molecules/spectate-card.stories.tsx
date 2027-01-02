@@ -2,7 +2,13 @@ import { useState } from 'react';
 import { expect, fn } from 'storybook/test';
 import preview from '../../../.storybook/preview';
 import poems from '../../_lib/poems.json';
-import { CLEAR_LABEL, SpectateCard, takenByLabel } from './spectate-card';
+import {
+  CLEAR_LABEL,
+  KARAFUDA_LABEL,
+  RESTORE_LABEL,
+  SpectateCard,
+  takenByLabel,
+} from './spectate-card';
 
 const meta = preview.meta({
   component: SpectateCard,
@@ -44,3 +50,17 @@ export const TakenByLeft = meta.story({
 });
 
 export const TakenByRight = meta.story({ args: { owner: 'right' } });
+
+export const MarkAsKarafuda = meta.story({
+  /** 空札にすると戻すボタンだけになり、戻すとまた取った側を選べる */
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: KARAFUDA_LABEL }));
+    await expect(args.onChange).toHaveBeenCalledWith('karafuda');
+    await expect(canvas.queryByRole('radio')).not.toBeInTheDocument();
+    await userEvent.click(canvas.getByRole('button', { name: RESTORE_LABEL }));
+    await expect(args.onChange).toHaveBeenLastCalledWith(undefined);
+    await expect(canvas.getAllByRole('radio')).toHaveLength(2);
+  },
+});
+
+export const Karafuda = meta.story({ args: { owner: 'karafuda' } });

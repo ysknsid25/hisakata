@@ -23,6 +23,11 @@ export const sides = ['left', 'right'] as const;
 export type Side = (typeof sides)[number];
 
 /** 観戦モードで表示する札の切り替え。先頭が初期値 */
-export const spectateViews = ['remaining', 'taken'] as const;
+export const spectateViews = ['remaining', 'taken', 'karafuda'] as const;
 
 export type SpectateView = (typeof spectateViews)[number];
+
+/** 空札（読まれたが、場にない札）の印。取った側の代わりに記録する */
+export const karafuda = 'karafuda';
+
+export type TakeOwner = Side | typeof karafuda;

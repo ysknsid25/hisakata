@@ -1,7 +1,12 @@
 import { expect, within } from 'storybook/test';
 import preview from '../../../.storybook/preview';
 import poems from '../../_lib/poems.json';
-import { CLEAR_LABEL, takenByLabel } from '../molecules/spectate-card';
+import {
+  CLEAR_LABEL,
+  KARAFUDA_LABEL,
+  RESTORE_LABEL,
+  takenByLabel,
+} from '../molecules/spectate-card';
 import {
   NOT_FOUND_MESSAGE,
   RESET_LABEL,
@@ -82,6 +87,26 @@ export const Mistake = meta.story({
   },
 });
 
+export const RecordingKarafuda = meta.story({
+  /** 空札は枚数にも残りにも数えず、空札の表示から戻せる */
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.type(canvas.getByRole('searchbox', { name: SEARCH_LABEL }), 'む');
+    await userEvent.click(canvas.getByRole('button', { name: KARAFUDA_LABEL }));
+    await expect(canvas.getByRole('status', { name: takenCountLabel('left') })).toHaveTextContent('0');
+    await expect(canvas.getByRole('radio', { name: viewLabel('remaining', poems.length - 1) })).toBeVisible();
+    await expect(canvas.getByRole('radio', { name: viewLabel('taken', 0) })).toBeVisible();
+    await userEvent.click(canvas.getByRole('radio', { name: viewLabel('karafuda', 1) }));
+    await expect(canvas.getAllByRole('listitem')).toHaveLength(1);
+    await userEvent.click(canvas.getByRole('button', { name: RESTORE_LABEL }));
+    await expect(canvas.getByRole('radio', { name: viewLabel('remaining', poems.length) })).toBeVisible();
+    await expect(canvas.queryByRole('listitem')).not.toBeInTheDocument();
+  },
+});
+
+export const KarafudaList = meta.story({
+  args: { defaultTakes: [{ number: 2, owner: 'karafuda' }, { number: 1, owner: 'karafuda' }], defaultView: 'karafuda' },
+});
+
 export const Reset = meta.story({
   args: MIDGAME,
   /** すべて取り消すと、読み込み直さずに最初に戻る */
@@ -117,3 +142,5 @@ export const Mobile = Taken.extend({
 });
 
 export const MobileRemaining = Midgame.extend({ globals: { viewport: { value: 'mobile1' } } });
+
+export const MobileKarafuda = KarafudaList.extend({ globals: { viewport: { value: 'mobile1' } } });

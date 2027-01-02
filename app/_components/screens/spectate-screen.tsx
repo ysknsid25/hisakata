@@ -2,11 +2,11 @@
 
 import { Fragment, useRef, useState } from 'react';
 import { alchemist } from '@/alchemy';
-import type { Side, SpectateView } from '@/alchemy';
+import type { Side, SpectateView, TakeOwner } from '@/alchemy';
 import poems from '@/app/_lib/poems.json';
 import { SPECTATE_TITLE } from '@/app/_lib/site';
 import { Button } from '../atoms/button';
-import { SIDE_LABELS, SpectateCard, takenByLabel } from '../molecules/spectate-card';
+import { KARAFUDA_LABEL, SIDE_LABELS, SpectateCard, takenByLabel } from '../molecules/spectate-card';
 
 /** 検索ボックスの名前 */
 export const SEARCH_LABEL = '読まれた札を探す';
@@ -22,13 +22,14 @@ export const takenHeading = (side: Side, count: number) => `${takenByLabel(side)
 export const UNDO_LABEL = '直前の札を取り消す';
 
 /** 表示の切り替えの名前 */
-export const viewLabel = (view: SpectateView, count: number) => `${{ remaining: '残り', taken: '取った札' }[view]} ${count}枚`;
+export const viewLabel = (view: SpectateView, count: number) => `${{ remaining: '残り', taken: '取った', karafuda: KARAFUDA_LABEL }[view]} ${count}枚`;
 
 const [LEFT, RIGHT] = alchemist.values.sides;
-const [REMAINING, TAKEN] = alchemist.values.spectateViews;
+const [REMAINING, TAKEN, KARAFUDA] = alchemist.values.spectateViews;
+const { karafuda } = alchemist.values;
 
-/** どの札を、どちらが取ったか */
-type Take = Readonly<{ number: number; owner: Side }>;
+/** 読まれた札を、どちらが取ったか。空札は取った側の代わりに印が入る */
+type Take = Readonly<{ number: number; owner: TakeOwner }>;
 
 /** defaultTakes は新しい順 */
 type Props = { defaultTakes?: readonly Take[]; defaultView?: SpectateView };
@@ -41,15 +42,16 @@ export function SpectateScreen({ defaultTakes = [], defaultView = REMAINING }: P
   const search = useRef<HTMLInputElement>(null);
 
   const keyword = query.trim();
-  /** 札を取った側。取られていなければ undefined */
+  /** 札を取った側か、空札の印。読まれていなければ undefined */
   const ownerOf = (number: number) => takes.find(take => take.number === number)?.owner;
   const remaining = poems.filter(({ number }) => !ownerOf(number));
-  /** 片側が取った札。間違いをすぐ直せるように、新しい順に並べる */
-  const takenBy = (side: Side) => takes.filter(({ owner }) => owner === side).map(({ number }) => poems.find(poem => poem.number === number)!);
+  /** 片側が取った札か、空札。間違いをすぐ直せるように、新しい順に並べる */
+  const takenBy = (by: TakeOwner) => takes.filter(({ owner }) => owner === by).map(({ number }) => poems.find(poem => poem.number === number)!);
+  const dead = takenBy(karafuda);
   const difference = Math.abs(takenBy(LEFT).length - takenBy(RIGHT).length);
 
   /** 札を取った側を変える。undefined なら取り消す */
-  const change = (number: number, owner: Side | undefined) => {
+  const change = (number: number, owner: TakeOwner | undefined) => {
     setTakes((current) => {
       const others = current.filter(take => take.number !== number);
       return owner ? [{ number, owner }, ...others] : others;
@@ -104,7 +106,7 @@ export function SpectateScreen({ defaultTakes = [], defaultView = REMAINING }: P
 
   /** 表示の切り替えの片側 */
   const viewOption = (option: SpectateView, count: number) => (
-    <label className="flex h-10 cursor-pointer items-center justify-center rounded-lg has-checked:bg-background has-checked:font-bold has-checked:shadow-md has-focus-visible:ring-2 has-focus-visible:ring-ring">
+    <label className="flex h-10 cursor-pointer items-center justify-center rounded-lg text-sm whitespace-nowrap has-checked:bg-background has-checked:font-bold has-checked:shadow-md has-focus-visible:ring-2 has-focus-visible:ring-ring">
       <input type="radio" name="spectate-view" checked={view === option} onChange={() => show(option)} className="sr-only" />
       {viewLabel(option, count)}
     </label>
@@ -138,14 +140,16 @@ export function SpectateScreen({ defaultTakes = [], defaultView = REMAINING }: P
           placeholder="上の句をひらがなで"
           className="h-11 w-full rounded-full border border-input bg-background px-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"
         />
-        <div className="grid grid-cols-2 rounded-xl bg-muted p-1">
+        <div className="grid grid-cols-3 rounded-xl bg-muted p-1">
           {viewOption(REMAINING, remaining.length)}
-          {viewOption(TAKEN, takes.length)}
+          {viewOption(TAKEN, takes.length - dead.length)}
+          {viewOption(KARAFUDA, dead.length)}
         </div>
       </div>
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] content-start gap-6 overflow-y-auto px-4 py-4">
         {keyword && (results.length ? cards(results) : <p className="m-0 text-center text-muted-foreground">{NOT_FOUND_MESSAGE}</p>)}
         {!keyword && view === REMAINING && cards(remaining)}
+        {!keyword && view === KARAFUDA && cards(dead)}
         {!keyword && view === TAKEN && (
           // 大きな数字と同じ側に、取った札を並べる
           <div className="grid grid-cols-2 gap-3">
