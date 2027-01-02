@@ -18,18 +18,29 @@
     import { loadPoems, poemList } from '/poem-list.js';
     const poems = (await loadPoems()).sort((a, b) => a.kimariji.localeCompare(b.kimariji, 'ja'));
     const card = ({ kimariji }) => `<p class="kimariji">${kimariji}</p>`;
-    const heading = (level, text) => Object.assign(document.createElement(level), { textContent: text });
+    // まとまりと歌の並びは、見出しを名前にする
+    const named = (element, level, text) => {
+      const heading = Object.assign(document.createElement(level), { textContent: text, id: crypto.randomUUID() });
+      element.setAttribute('aria-labelledby', heading.id);
+      return heading;
+    };
     const lengths = [...new Set(poems.map(({ kimariji }) => kimariji.length))].sort((a, b) => a - b);
 
     for (const length of lengths) {
       const section = Object.assign(document.createElement('section'), { className: 'group' });
-      section.append(heading('h2', `${length}字決まり`));
+      const title = named(section, 'h2', `${length}字決まり`);
+      section.append(title);
       const group = poems.filter(({ kimariji }) => kimariji.length === length);
       // 1字決まりは、決まり字がそのまま最初の音なので、小さいグループに分けない
-      if (length === 1) section.append(poemList(group, card));
+      if (length === 1) {
+        const list = poemList(group, card);
+        list.setAttribute('aria-labelledby', title.id);
+        section.append(list);
+      }
       else {
         for (const [sound, subgroup] of Map.groupBy(group, ({ kimariji }) => kimariji[0])) {
-          section.append(heading('h3', sound), poemList(subgroup, card));
+          const list = poemList(subgroup, card);
+          section.append(named(list, 'h3', sound), list);
         }
       }
       document.querySelector('main').append(section);

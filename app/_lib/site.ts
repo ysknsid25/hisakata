@@ -7,6 +7,10 @@ export const APP_NAME = 'HISAKATA';
 export const GOOGLE_SITE_VERIFICATION = 'wuBTZscCcwpkiaH-NqVIhrcJFKRSzqtUzEnlOQGbVbw';
 /** 一覧の画面の名前。見出し・タイトル・メニューで同じものを使う */
 export const POEMS_TITLE = '百人一首一覧';
+/** 決まり字ごとの一覧の画面の名前。見出し・タイトル・メニューで同じものを使う */
+export const KIMARIJI_TITLE = '決まり字一覧';
+/** 決まり字の字数ごとのまとまりの見出し */
+export const kimarijiHeading = (length: number) => `${length}字決まり`;
 /** 「覚えた」の印の説明 */
 export const LEARNED_HINT = '覚えたらチェック';
 /** 出題から覚えた歌を外す設定の名前と、その説明 */

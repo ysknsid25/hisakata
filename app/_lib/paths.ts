@@ -6,6 +6,8 @@ export const PATHS = {
   review: '/review',
   /** 百人一首の一覧 */
   poems: '/poems',
+  /** 決まり字ごとの一覧 */
+  kimariji: '/kimariji',
   /** ブラウザが CSP の違反を報告する受け口 */
   cspReport: '/csp',
   health: '/api/health',
