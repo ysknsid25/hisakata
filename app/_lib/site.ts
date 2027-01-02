@@ -20,3 +20,7 @@ export const EXCLUDE_LEARNED_HINT = '覚えていない歌が出題数より少�
 export const HOME_TITLE = `百人一首クイズ｜下の句を選んで覚える - ${APP_NAME}`;
 /** 観戦モードの画面の名前 */
 export const SPECTATE_TITLE = '観戦モード';
+/** フッタに出す著作権の表示。年は、公開した年 */
+export const COPYRIGHT = '© 2026 Kanon';
+/** 連絡先へのリンクの名前 */
+export const CONTACT_LABEL = 'X で連絡する';
