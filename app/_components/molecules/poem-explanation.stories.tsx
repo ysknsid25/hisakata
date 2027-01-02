@@ -5,8 +5,8 @@ import { PoemExplanation } from './poem-explanation';
 
 const meta = preview.meta({
   component: PoemExplanation,
-  /** 本物のデータの 17 番を使う */
-  args: poems[16],
+  /** 本物のデータの 17 番を使う。決まり字は、この部品では出さない */
+  args: { ...poems[16]!, kimariji: undefined },
 });
 
 export const Default = meta.story({

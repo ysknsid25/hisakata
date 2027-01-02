@@ -12,15 +12,11 @@
 <body>
   <main class="list">
     <h1>百人一首一覧</h1>
-    <ol class="poems"></ol>
   </main>
   <script src="/header.js"></script>
   <script type="module">
-    import { learnedCheckbox } from '/learned.js';
-    const poems = await (await fetch('/poems.json')).json();
-    document.querySelector('.poems').innerHTML = poems.map(({ number, poet, kamiNoKu, shimoNoKu }) =>
-      `<li><a href="/poems/${number}"><p>${number}番 ${poet}</p><p>${kamiNoKu.join(' ')}</p><p>${shimoNoKu.join(' ')}</p></a></li>`).join('');
-    document.querySelectorAll('.poems li').forEach((item, index) => item.append(learnedCheckbox(poems[index].number)));
+    import { loadPoems, poemList } from '/poem-list.js';
+    document.querySelector('main').append(poemList(await loadPoems()));
   </script>
 </body>
 </html>

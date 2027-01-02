@@ -68,6 +68,13 @@ main.list { max-width: 80rem; }
 .poems li { padding: 12px; border: 1px solid #8884; border-radius: 12px; }
 .poems p { margin: 0; }
 
+/* 決まり字一覧 */
+.group { display: grid; gap: 12px; justify-self: stretch; }
+.group h2, .group h3 { margin: 0; text-align: left; }
+.group h2 { font-size: 1.25rem; border-bottom: 2px solid var(--primary); }
+.group h3 { font-size: 1.125rem; padding-left: 8px; border-left: 4px solid var(--primary); }
+.poems .kimariji { color: var(--primary); font-size: 1.5rem; font-weight: bold; }
+
 /* 各首 */
 .detail section { justify-self: stretch; text-align: left; line-height: 2; }
 .detail h2 { margin: 0; font-size: 1rem; }

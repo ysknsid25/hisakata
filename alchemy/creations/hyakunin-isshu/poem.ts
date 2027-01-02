@@ -15,4 +15,6 @@ export const poem = v.object({
   shimoNoKuKana: v.strictTuple([text, text]),
   translation: text,
   explanation: text,
+  /** 決まり字。読むときの音の仮名で持つ（「逢ふこと」は「おうこ」）。仮名遣いからは求められない */
+  kimariji: text,
 });

@@ -11,10 +11,11 @@ const POEM = {
   shimoNoKuKana: ['からくれなゐに', 'みづくくるとは'],
   translation: '現代語訳',
   explanation: '解説',
+  kimariji: 'ちは',
 };
 
 describe('歌', () => {
-  it('番号・よみ人・上の句・下の句・読み仮名・現代語訳・解説がそろえば、理解できる', () => {
+  it('番号・よみ人・上の句・下の句・読み仮名・現代語訳・解説・決まり字がそろえば、理解できる', () => {
     expect(alchemist.understand.poem(POEM)).toEqual({ ok: true, value: POEM });
   });
 
@@ -30,6 +31,7 @@ describe('歌', () => {
     ['よみ人の読みがない', { poetKana: undefined }],
     ['現代語訳がない', { translation: undefined }],
     ['解説が空', { explanation: '' }],
+    ['決まり字がない', { kimariji: undefined }],
   ])('%sものは、理解できない', (_, wrong) => {
     expect(alchemist.understand.poem({ ...POEM, ...wrong })).toEqual({ ok: false });
   });

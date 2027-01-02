@@ -1,6 +1,7 @@
 [
   {
     "number": 1,
+    "kimariji": "あきの",
     "poet": "天智天皇",
     "poetKana": "てんじてんのう",
     "kamiNoKu": [
@@ -26,6 +27,7 @@
   },
   {
     "number": 2,
+    "kimariji": "はるす",
     "poet": "持統天皇",
     "poetKana": "じとうてんのう",
     "kamiNoKu": [
@@ -51,6 +53,7 @@
   },
   {
     "number": 3,
+    "kimariji": "あし",
     "poet": "柿本人麻呂",
     "poetKana": "かきのもとのひとまろ",
     "kamiNoKu": [
@@ -76,6 +79,7 @@
   },
   {
     "number": 4,
+    "kimariji": "たご",
     "poet": "山部赤人",
     "poetKana": "やまべのあかひと",
     "kamiNoKu": [
@@ -101,6 +105,7 @@
   },
   {
     "number": 5,
+    "kimariji": "おく",
     "poet": "猿丸太夫",
     "poetKana": "さるまるだゆう",
     "kamiNoKu": [
@@ -126,6 +131,7 @@
   },
   {
     "number": 6,
+    "kimariji": "かさ",
     "poet": "中納言家持",
     "poetKana": "ちゅうなごんやかもち",
     "kamiNoKu": [
@@ -151,6 +157,7 @@
   },
   {
     "number": 7,
+    "kimariji": "あまの",
     "poet": "阿倍仲麻呂",
     "poetKana": "あべのなかまろ",
     "kamiNoKu": [
@@ -176,6 +183,7 @@
   },
   {
     "number": 8,
+    "kimariji": "わがい",
     "poet": "喜撰法師",
     "poetKana": "きせんほうし",
     "kamiNoKu": [
@@ -201,6 +209,7 @@
   },
   {
     "number": 9,
+    "kimariji": "はなの",
     "poet": "小野小町",
     "poetKana": "おののこまち",
     "kamiNoKu": [
@@ -226,6 +235,7 @@
   },
   {
     "number": 10,
+    "kimariji": "これ",
     "poet": "蝉丸",
     "poetKana": "せみまる",
     "kamiNoKu": [
@@ -251,6 +261,7 @@
   },
   {
     "number": 11,
+    "kimariji": "わたのはらや",
     "poet": "参議篁",
     "poetKana": "さんぎたかむら",
     "kamiNoKu": [
@@ -276,6 +287,7 @@
   },
   {
     "number": 12,
+    "kimariji": "あまつ",
     "poet": "僧正遍昭",
     "poetKana": "そうじょうへんじょう",
     "kamiNoKu": [
@@ -301,6 +313,7 @@
   },
   {
     "number": 13,
+    "kimariji": "つく",
     "poet": "陽成院",
     "poetKana": "ようぜいいん",
     "kamiNoKu": [
@@ -326,6 +339,7 @@
   },
   {
     "number": 14,
+    "kimariji": "みち",
     "poet": "河原左大臣",
     "poetKana": "かわらのさだいじん",
     "kamiNoKu": [
@@ -351,6 +365,7 @@
   },
   {
     "number": 15,
+    "kimariji": "きみがためは",
     "poet": "光孝天皇",
     "poetKana": "こうこうてんのう",
     "kamiNoKu": [
@@ -376,6 +391,7 @@
   },
   {
     "number": 16,
+    "kimariji": "たち",
     "poet": "中納言行平",
     "poetKana": "ちゅうなごんゆきひら",
     "kamiNoKu": [
@@ -401,6 +417,7 @@
   },
   {
     "number": 17,
+    "kimariji": "ちは",
     "poet": "在原業平朝臣",
     "poetKana": "ありわらのなりひらあそん",
     "kamiNoKu": [
@@ -426,6 +443,7 @@
   },
   {
     "number": 18,
+    "kimariji": "す",
     "poet": "藤原敏行朝臣",
     "poetKana": "ふじわらのとしゆきあそん",
     "kamiNoKu": [
@@ -451,6 +469,7 @@
   },
   {
     "number": 19,
+    "kimariji": "なにわが",
     "poet": "伊勢",
     "poetKana": "いせ",
     "kamiNoKu": [
@@ -476,6 +495,7 @@
   },
   {
     "number": 20,
+    "kimariji": "わび",
     "poet": "元良親王",
     "poetKana": "もとよししんのう",
     "kamiNoKu": [
@@ -501,6 +521,7 @@
   },
   {
     "number": 21,
+    "kimariji": "いまこ",
     "poet": "素性法師",
     "poetKana": "そせいほうし",
     "kamiNoKu": [
@@ -526,6 +547,7 @@
   },
   {
     "number": 22,
+    "kimariji": "ふ",
     "poet": "文屋康秀",
     "poetKana": "ふんやのやすひで",
     "kamiNoKu": [
@@ -551,6 +573,7 @@
   },
   {
     "number": 23,
+    "kimariji": "つき",
     "poet": "大江千里",
     "poetKana": "おおえのちさと",
     "kamiNoKu": [
@@ -576,6 +599,7 @@
   },
   {
     "number": 24,
+    "kimariji": "この",
     "poet": "菅家",
     "poetKana": "かんけ",
     "kamiNoKu": [
@@ -601,6 +625,7 @@
   },
   {
     "number": 25,
+    "kimariji": "なにし",
     "poet": "三条右大臣",
     "poetKana": "さんじょうのうだいじん",
     "kamiNoKu": [
@@ -626,6 +651,7 @@
   },
   {
     "number": 26,
+    "kimariji": "おぐ",
     "poet": "貞信公",
     "poetKana": "ていしんこう",
     "kamiNoKu": [
@@ -651,6 +677,7 @@
   },
   {
     "number": 27,
+    "kimariji": "みかの",
     "poet": "中納言兼輔",
     "poetKana": "ちゅうなごんかねすけ",
     "kamiNoKu": [
@@ -676,6 +703,7 @@
   },
   {
     "number": 28,
+    "kimariji": "やまざ",
     "poet": "源宗行朝臣",
     "poetKana": "みなもとのむねゆきあそん",
     "kamiNoKu": [
@@ -701,6 +729,7 @@
   },
   {
     "number": 29,
+    "kimariji": "こころあ",
     "poet": "凡河内躬恒",
     "poetKana": "おおしこうちのみつね",
     "kamiNoKu": [
@@ -726,6 +755,7 @@
   },
   {
     "number": 30,
+    "kimariji": "ありあ",
     "poet": "壬生忠岑",
     "poetKana": "みぶのただみね",
     "kamiNoKu": [
@@ -751,6 +781,7 @@
   },
   {
     "number": 31,
+    "kimariji": "あさぼらけあ",
     "poet": "坂上是則",
     "poetKana": "さかのうえのこれのり",
     "kamiNoKu": [
@@ -776,6 +807,7 @@
   },
   {
     "number": 32,
+    "kimariji": "やまが",
     "poet": "春道列樹",
     "poetKana": "はるみちのつらき",
     "kamiNoKu": [
@@ -801,6 +833,7 @@
   },
   {
     "number": 33,
+    "kimariji": "ひさ",
     "poet": "紀友則",
     "poetKana": "きのとものり",
     "kamiNoKu": [
@@ -826,6 +859,7 @@
   },
   {
     "number": 34,
+    "kimariji": "たれ",
     "poet": "藤原興風",
     "poetKana": "ふじわらのおきかぜ",
     "kamiNoKu": [
@@ -851,6 +885,7 @@
   },
   {
     "number": 35,
+    "kimariji": "ひとは",
     "poet": "紀貫之",
     "poetKana": "きのつらゆき",
     "kamiNoKu": [
@@ -876,6 +911,7 @@
   },
   {
     "number": 36,
+    "kimariji": "なつ",
     "poet": "清原深養父",
     "poetKana": "きよはらのふかやぶ",
     "kamiNoKu": [
@@ -901,6 +937,7 @@
   },
   {
     "number": 37,
+    "kimariji": "しら",
     "poet": "文屋朝康",
     "poetKana": "ふんやのあさやす",
     "kamiNoKu": [
@@ -926,6 +963,7 @@
   },
   {
     "number": 38,
+    "kimariji": "わすら",
     "poet": "右近",
     "poetKana": "うこん",
     "kamiNoKu": [
@@ -951,6 +989,7 @@
   },
   {
     "number": 39,
+    "kimariji": "あさじ",
     "poet": "参議等",
     "poetKana": "さんぎひとし",
     "kamiNoKu": [
@@ -976,6 +1015,7 @@
   },
   {
     "number": 40,
+    "kimariji": "しの",
     "poet": "平兼盛",
     "poetKana": "たいらのかねもり",
     "kamiNoKu": [
@@ -1001,6 +1041,7 @@
   },
   {
     "number": 41,
+    "kimariji": "こい",
     "poet": "壬生忠見",
     "poetKana": "みぶのただみ",
     "kamiNoKu": [
@@ -1026,6 +1067,7 @@
   },
   {
     "number": 42,
+    "kimariji": "ちぎりき",
     "poet": "清原元輔",
     "poetKana": "きよはらのもとすけ",
     "kamiNoKu": [
@@ -1051,6 +1093,7 @@
   },
   {
     "number": 43,
+    "kimariji": "あい",
     "poet": "権中納言敦忠",
     "poetKana": "ごんちゅうなごんあつただ",
     "kamiNoKu": [
@@ -1076,6 +1119,7 @@
   },
   {
     "number": 44,
+    "kimariji": "おうこ",
     "poet": "中納言朝忠",
     "poetKana": "ちゅうなごんあさただ",
     "kamiNoKu": [
@@ -1101,6 +1145,7 @@
   },
   {
     "number": 45,
+    "kimariji": "あわれ",
     "poet": "謙徳公",
     "poetKana": "けんとくこう",
     "kamiNoKu": [
@@ -1126,6 +1171,7 @@
   },
   {
     "number": 46,
+    "kimariji": "ゆら",
     "poet": "曽禰好忠",
     "poetKana": "そねのよしただ",
     "kamiNoKu": [
@@ -1151,6 +1197,7 @@
   },
   {
     "number": 47,
+    "kimariji": "やえ",
     "poet": "恵慶法師",
     "poetKana": "えぎょうほうし",
     "kamiNoKu": [
@@ -1176,6 +1223,7 @@
   },
   {
     "number": 48,
+    "kimariji": "かぜを",
     "poet": "源重之",
     "poetKana": "みなもとのしげゆき",
     "kamiNoKu": [
@@ -1201,6 +1249,7 @@
   },
   {
     "number": 49,
+    "kimariji": "みかき",
     "poet": "大中臣能宣朝臣",
     "poetKana": "おおなかとみのよしのぶあそん",
     "kamiNoKu": [
@@ -1226,6 +1275,7 @@
   },
   {
     "number": 50,
+    "kimariji": "きみがためを",
     "poet": "藤原義孝",
     "poetKana": "ふじわらのよしたか",
     "kamiNoKu": [
@@ -1251,6 +1301,7 @@
   },
   {
     "number": 51,
+    "kimariji": "かく",
     "poet": "藤原実方朝臣",
     "poetKana": "ふじわらのさねかたあそん",
     "kamiNoKu": [
@@ -1276,6 +1327,7 @@
   },
   {
     "number": 52,
+    "kimariji": "あけ",
     "poet": "藤原道信朝臣",
     "poetKana": "ふじわらのみちのぶあそん",
     "kamiNoKu": [
@@ -1301,6 +1353,7 @@
   },
   {
     "number": 53,
+    "kimariji": "なげき",
     "poet": "右大将道綱母",
     "poetKana": "うだいしょうみちつなのはは",
     "kamiNoKu": [
@@ -1326,6 +1379,7 @@
   },
   {
     "number": 54,
+    "kimariji": "わすれ",
     "poet": "儀同三司母",
     "poetKana": "ぎどうさんしのはは",
     "kamiNoKu": [
@@ -1351,6 +1405,7 @@
   },
   {
     "number": 55,
+    "kimariji": "たき",
     "poet": "大納言公任",
     "poetKana": "だいなごんきんとう",
     "kamiNoKu": [
@@ -1376,6 +1431,7 @@
   },
   {
     "number": 56,
+    "kimariji": "あらざ",
     "poet": "和泉式部",
     "poetKana": "いずみしきぶ",
     "kamiNoKu": [
@@ -1401,6 +1457,7 @@
   },
   {
     "number": 57,
+    "kimariji": "め",
     "poet": "紫式部",
     "poetKana": "むらさきしきぶ",
     "kamiNoKu": [
@@ -1426,6 +1483,7 @@
   },
   {
     "number": 58,
+    "kimariji": "ありま",
     "poet": "大弐三位",
     "poetKana": "だいにのさんみ",
     "kamiNoKu": [
@@ -1451,6 +1509,7 @@
   },
   {
     "number": 59,
+    "kimariji": "やす",
     "poet": "赤染衛門",
     "poetKana": "あかぞめえもん",
     "kamiNoKu": [
@@ -1476,6 +1535,7 @@
   },
   {
     "number": 60,
+    "kimariji": "おおえ",
     "poet": "小式部内侍",
     "poetKana": "こしきぶのないし",
     "kamiNoKu": [
@@ -1501,6 +1561,7 @@
   },
   {
     "number": 61,
+    "kimariji": "いに",
     "poet": "伊勢大輔",
     "poetKana": "いせのたいふ",
     "kamiNoKu": [
@@ -1526,6 +1587,7 @@
   },
   {
     "number": 62,
+    "kimariji": "よを",
     "poet": "清少納言",
     "poetKana": "せいしょうなごん",
     "kamiNoKu": [
@@ -1551,6 +1613,7 @@
   },
   {
     "number": 63,
+    "kimariji": "いまは",
     "poet": "左京大夫道雅",
     "poetKana": "さきょうのだいぶみちまさ",
     "kamiNoKu": [
@@ -1576,6 +1639,7 @@
   },
   {
     "number": 64,
+    "kimariji": "あさぼらけう",
     "poet": "権中納言定頼",
     "poetKana": "ごんちゅうなごんさだより",
     "kamiNoKu": [
@@ -1601,6 +1665,7 @@
   },
   {
     "number": 65,
+    "kimariji": "うら",
     "poet": "相模",
     "poetKana": "さがみ",
     "kamiNoKu": [
@@ -1626,6 +1691,7 @@
   },
   {
     "number": 66,
+    "kimariji": "もろ",
     "poet": "前大僧正行尊",
     "poetKana": "さきのだいそうじょうぎょうそん",
     "kamiNoKu": [
@@ -1651,6 +1717,7 @@
   },
   {
     "number": 67,
+    "kimariji": "はるの",
     "poet": "周防内侍",
     "poetKana": "すおうのないし",
     "kamiNoKu": [
@@ -1676,6 +1743,7 @@
   },
   {
     "number": 68,
+    "kimariji": "こころに",
     "poet": "三条院",
     "poetKana": "さんじょういん",
     "kamiNoKu": [
@@ -1701,6 +1769,7 @@
   },
   {
     "number": 69,
+    "kimariji": "あらし",
     "poet": "能因法師",
     "poetKana": "のういんほうし",
     "kamiNoKu": [
@@ -1726,6 +1795,7 @@
   },
   {
     "number": 70,
+    "kimariji": "さ",
     "poet": "良選法師",
     "poetKana": "りょうぜんほうし",
     "kamiNoKu": [
@@ -1751,6 +1821,7 @@
   },
   {
     "number": 71,
+    "kimariji": "ゆう",
     "poet": "大納言経信",
     "poetKana": "だいなごんつねのぶ",
     "kamiNoKu": [
@@ -1776,6 +1847,7 @@
   },
   {
     "number": 72,
+    "kimariji": "おと",
     "poet": "祐子内親王家紀伊",
     "poetKana": "ゆうしないしんのうけのきい",
     "kamiNoKu": [
@@ -1801,6 +1873,7 @@
   },
   {
     "number": 73,
+    "kimariji": "たか",
     "poet": "前権中納言匡房",
     "poetKana": "さきのごんちゅうなごんまさふさ",
     "kamiNoKu": [
@@ -1826,6 +1899,7 @@
   },
   {
     "number": 74,
+    "kimariji": "うか",
     "poet": "源俊頼朝臣",
     "poetKana": "みなもとのとしよりあそん",
     "kamiNoKu": [
@@ -1851,6 +1925,7 @@
   },
   {
     "number": 75,
+    "kimariji": "ちぎりお",
     "poet": "藤原基俊",
     "poetKana": "ふじわらのもととし",
     "kamiNoKu": [
@@ -1876,6 +1951,7 @@
   },
   {
     "number": 76,
+    "kimariji": "わたのはらこ",
     "poet": "法性寺入道前関白太政大臣",
     "poetKana": "ほつしょうじにゅうどうさきの かんぱくだいじょうだいじん",
     "kamiNoKu": [
@@ -1901,6 +1977,7 @@
   },
   {
     "number": 77,
+    "kimariji": "せ",
     "poet": "崇徳院",
     "poetKana": "すとくいん",
     "kamiNoKu": [
@@ -1926,6 +2003,7 @@
   },
   {
     "number": 78,
+    "kimariji": "あわじ",
     "poet": "源兼昌",
     "poetKana": "みなもとのかねまさ",
     "kamiNoKu": [
@@ -1951,6 +2029,7 @@
   },
   {
     "number": 79,
+    "kimariji": "あきか",
     "poet": "左京大夫顕輔",
     "poetKana": "さきょうのだいぶあきすけ",
     "kamiNoKu": [
@@ -1976,6 +2055,7 @@
   },
   {
     "number": 80,
+    "kimariji": "ながか",
     "poet": "待賢門院堀河",
     "poetKana": "たいけんもんいんほりかわ",
     "kamiNoKu": [
@@ -2001,6 +2081,7 @@
   },
   {
     "number": 81,
+    "kimariji": "ほ",
     "poet": "後徳大寺左大臣",
     "poetKana": "ごとくだいじさだいじん",
     "kamiNoKu": [
@@ -2026,6 +2107,7 @@
   },
   {
     "number": 82,
+    "kimariji": "おも",
     "poet": "道因法師",
     "poetKana": "どういんほうし",
     "kamiNoKu": [
@@ -2051,6 +2133,7 @@
   },
   {
     "number": 83,
+    "kimariji": "よのなかよ",
     "poet": "皇太后宮大夫俊成",
     "poetKana": "こうたいごうぐうのだいぶしゅんぜい",
     "kamiNoKu": [
@@ -2076,6 +2159,7 @@
   },
   {
     "number": 84,
+    "kimariji": "ながら",
     "poet": "藤原清輔朝臣",
     "poetKana": "ふじわらのきよすけあそん",
     "kamiNoKu": [
@@ -2101,6 +2185,7 @@
   },
   {
     "number": 85,
+    "kimariji": "よも",
     "poet": "俊恵法師",
     "poetKana": "しゅんえほうし",
     "kamiNoKu": [
@@ -2126,6 +2211,7 @@
   },
   {
     "number": 86,
+    "kimariji": "なげけ",
     "poet": "西行法師",
     "poetKana": "さいぎょうほうし",
     "kamiNoKu": [
@@ -2151,6 +2237,7 @@
   },
   {
     "number": 87,
+    "kimariji": "む",
     "poet": "寂蓮法師",
     "poetKana": "じゃくれんほうし",
     "kamiNoKu": [
@@ -2176,6 +2263,7 @@
   },
   {
     "number": 88,
+    "kimariji": "なにわえ",
     "poet": "皇嘉門院別当",
     "poetKana": "こうかもんいんのべつとう",
     "kamiNoKu": [
@@ -2201,6 +2289,7 @@
   },
   {
     "number": 89,
+    "kimariji": "たま",
     "poet": "式子内親王",
     "poetKana": "しきしないしんのう",
     "kamiNoKu": [
@@ -2226,6 +2315,7 @@
   },
   {
     "number": 90,
+    "kimariji": "みせ",
     "poet": "殷富門院大輔",
     "poetKana": "いんぶもんいんのたいふ",
     "kamiNoKu": [
@@ -2251,6 +2341,7 @@
   },
   {
     "number": 91,
+    "kimariji": "きり",
     "poet": "後京極摂政前太政大臣",
     "poetKana": "ごきょうごくせっしょうさきのだいじょうだいじん",
     "kamiNoKu": [
@@ -2276,6 +2367,7 @@
   },
   {
     "number": 92,
+    "kimariji": "わがそ",
     "poet": "二条院讃岐",
     "poetKana": "にじょういんのさぬき",
     "kamiNoKu": [
@@ -2301,6 +2393,7 @@
   },
   {
     "number": 93,
+    "kimariji": "よのなかは",
     "poet": "鎌倉右大臣",
     "poetKana": "かまくらのうだいじん",
     "kamiNoKu": [
@@ -2326,6 +2419,7 @@
   },
   {
     "number": 94,
+    "kimariji": "みよ",
     "poet": "参議雅経",
     "poetKana": "さんぎまさつね",
     "kamiNoKu": [
@@ -2351,6 +2445,7 @@
   },
   {
     "number": 95,
+    "kimariji": "おおけ",
     "poet": "前大僧正慈円",
     "poetKana": "さきのだいそうじょうじえん",
     "kamiNoKu": [
@@ -2376,6 +2471,7 @@
   },
   {
     "number": 96,
+    "kimariji": "はなさ",
     "poet": "入道前太政大臣",
     "poetKana": "にゅうどうさきのだいじょうだいじん",
     "kamiNoKu": [
@@ -2401,6 +2497,7 @@
   },
   {
     "number": 97,
+    "kimariji": "こぬ",
     "poet": "権中納言定家",
     "poetKana": "ごんちゅうなごんていか",
     "kamiNoKu": [
@@ -2426,6 +2523,7 @@
   },
   {
     "number": 98,
+    "kimariji": "かぜそ",
     "poet": "従二位家隆",
     "poetKana": "じゅうにいいえたか",
     "kamiNoKu": [
@@ -2451,6 +2549,7 @@
   },
   {
     "number": 99,
+    "kimariji": "ひとも",
     "poet": "後鳥羽院",
     "poetKana": "ごとばいん",
     "kamiNoKu": [
@@ -2476,6 +2575,7 @@
   },
   {
     "number": 100,
+    "kimariji": "もも",
     "poet": "順徳院",
     "poetKana": "じゅんとくいん",
     "kamiNoKu": [

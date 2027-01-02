@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>決まり字一覧 | HISAKATA</title>
+  <meta name="description" content="小倉百人一首の100首を、決まり字の字数と最初の音でまとめて一覧できます。">
+  <link rel="canonical" href="/kimariji">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="list">
+    <h1>決まり字一覧</h1>
+  </main>
+  <script src="/header.js"></script>
+  <script type="module">
+    import { loadPoems, poemList } from '/poem-list.js';
+    const poems = (await loadPoems()).sort((a, b) => a.kimariji.localeCompare(b.kimariji, 'ja'));
+    const card = ({ kimariji }) => `<p class="kimariji">${kimariji}</p>`;
+    const heading = (level, text) => Object.assign(document.createElement(level), { textContent: text });
+    const lengths = [...new Set(poems.map(({ kimariji }) => kimariji.length))].sort((a, b) => a - b);
+
+    for (const length of lengths) {
+      const section = Object.assign(document.createElement('section'), { className: 'group' });
+      section.append(heading('h2', `${length}字決まり`));
+      const group = poems.filter(({ kimariji }) => kimariji.length === length);
+      // 1字決まりは、決まり字がそのまま最初の音なので、小さいグループに分けない
+      if (length === 1) section.append(poemList(group, card));
+      else {
+        for (const [sound, subgroup] of Map.groupBy(group, ({ kimariji }) => kimariji[0])) {
+          section.append(heading('h3', sound), poemList(subgroup, card));
+        }
+      }
+      document.querySelector('main').append(section);
+    }
+  </script>
+</body>
+</html>
