@@ -18,3 +18,5 @@ export const EXCLUDE_LEARNED_LABEL = '覚えた歌を除く';
 export const EXCLUDE_LEARNED_HINT = '覚えていない歌が出題数より少ないときは、覚えた歌からも出題します';
 /** スタート画面のタイトル。検索されることばを入れる */
 export const HOME_TITLE = `百人一首クイズ｜下の句を選んで覚える - ${APP_NAME}`;
+/** 観戦モードの画面の名前 */
+export const SPECTATE_TITLE = '観戦モード';
