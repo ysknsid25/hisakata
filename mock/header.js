@@ -8,6 +8,7 @@ document.body.insertAdjacentHTML('afterbegin', `
       <a href="https://github.com/ysknsid25/hisakata/issues" target="_blank" rel="noopener noreferrer">機能追加・バグ報告</a>
       <a href="/poems">百人一首一覧</a>
       <a href="/kimariji">決まり字一覧</a>
+      <a href="/spectate">観戦モード</a>
     </nav>
   </header>
 `);

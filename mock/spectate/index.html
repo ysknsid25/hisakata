@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>観戦モード | HISAKATA</title>
+  <meta name="description" content="競技かるたの観戦で、読まれた札と、どちらが取ったかを記録できます。">
+  <link rel="canonical" href="/spectate">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="spectate-page">
+  <main class="spectate">
+    <h1 class="sr-only">観戦モード</h1>
+    <div class="board">
+      <div class="scores">
+        <div>左<output aria-label="左が取った枚数"></output></div>
+        <div class="middle">
+          <p class="difference"></p>
+          <button type="button" class="round undo" aria-label="直前の札を取り消す">↶</button>
+          <button type="button" class="round reset" aria-label="すべて取り消す">🗑</button>
+        </div>
+        <div>右<output aria-label="右が取った枚数"></output></div>
+      </div>
+      <input type="search" aria-label="読まれた札を探す" placeholder="上の句をひらがなで">
+      <div class="switch views"></div>
+    </div>
+    <div class="deck"></div>
+  </main>
+  <script src="/header.js"></script>
+  <script type="module">
+    import { loadPoems } from '/poem-list.js';
+
+    const SIDES = ['left', 'right'];
+    const NAMES = { left: '左', right: '右' };
+    const KARAFUDA = 'karafuda';
+    const VIEWS = { remaining: '残り', taken: '取った', [KARAFUDA]: '空札' };
+
+    const poems = await loadPoems();
+    const search = document.querySelector('input[type=search]');
+    const deck = document.querySelector('.deck');
+    // 読み込み直すと消えるように、記録は画面の中だけに持つ。新しい順に並べる
+    let takes = [];
+    let view = 'remaining';
+
+    const element = (tag, props = {}, ...children) => {
+      const node = Object.assign(document.createElement(tag), props);
+      node.append(...children);
+      return node;
+    };
+    const button = (className, label, text, onClick) => {
+      const node = element('button', { type: 'button', className, textContent: text, onclick: onClick });
+      node.setAttribute('aria-label', label);
+      return node;
+    };
+    const ownerOf = number => takes.find(take => take.number === number)?.owner;
+    const takenBy = owner => takes.filter(take => take.owner === owner).map(({ number }) => poems.find(poem => poem.number === number));
+
+    const change = (number, owner) => {
+      const others = takes.filter(take => take.number !== number);
+      takes = owner ? [{ number, owner }, ...others] : others;
+      if (search.value.trim()) {
+        search.value = '';
+        search.focus();
+      }
+      render();
+    };
+
+    const card = ({ number, kimariji, shimoNoKu }) => {
+      const owner = ownerOf(number);
+      const radio = (side) => {
+        const input = element('input', { type: 'radio', name: `owner-${number}`, checked: owner === side, onchange: () => change(number, side) });
+        input.setAttribute('aria-label', `${NAMES[side]}が取った`);
+        return element('label', {}, input);
+      };
+      const controls = owner === KARAFUDA
+        ? [button('round', '戻す', '↶', () => change(number))]
+        : [
+            radio('left'),
+            owner ? button('round', '取り消す', '×', () => change(number)) : element('button', { type: 'button', className: 'link', textContent: '空札', onclick: () => change(number, KARAFUDA) }),
+            radio('right'),
+          ];
+      const group = element('div', { className: 'take', role: 'group' },
+        element('div', { className: 'controls' }, ...controls),
+        element('div', { className: 'card' }, ...shimoNoKu.map(phrase => element('span', { textContent: phrase }))),
+        element('p', { textContent: kimariji }));
+      group.setAttribute('aria-label', shimoNoKu.join(' '));
+      return element('li', {}, group);
+    };
+    const list = items => element('ul', {}, ...items.map(card));
+
+    const column = (side) => {
+      const items = takenBy(side);
+      const heading = element('h2', { id: `taken-${side}`, textContent: `${NAMES[side]}が取った ${items.length}枚` });
+      const section = element('section', {}, heading, list(items));
+      section.setAttribute('aria-labelledby', heading.id);
+      return section;
+    };
+
+    const content = (keyword) => {
+      if (keyword) {
+        const results = poems.filter(({ kamiNoKuKana }) => kamiNoKuKana.join('').startsWith(keyword));
+        return results.length ? list(results) : element('p', { textContent: '見つかりません' });
+      }
+      if (view === 'taken') return element('div', { className: 'columns' }, ...SIDES.map(column));
+      if (view === KARAFUDA) return list(takenBy(KARAFUDA));
+      return list(poems.filter(({ number }) => !ownerOf(number)));
+    };
+
+    const render = () => {
+      const [left, right] = SIDES.map(side => takenBy(side).length);
+      const counts = { remaining: poems.length - takes.length, taken: left + right, [KARAFUDA]: takenBy(KARAFUDA).length };
+      document.querySelectorAll('output').forEach((output, index) => output.textContent = [left, right][index]);
+      document.querySelector('.difference').textContent = `差 ${Math.abs(left - right)}`;
+      document.querySelectorAll('.undo, .reset').forEach(node => node.disabled = takes.length === 0);
+      document.querySelector('.views').replaceChildren(...Object.entries(VIEWS).map(([key, name]) => {
+        const input = element('input', {
+          type: 'radio',
+          name: 'view',
+          checked: view === key,
+          onchange: () => {
+            view = key;
+            search.value = '';
+            render();
+          },
+        });
+        return element('label', {}, input, `${name} ${counts[key]}枚`);
+      }));
+      deck.replaceChildren(content(search.value.trim()));
+    };
+
+    search.addEventListener('input', render);
+    document.querySelector('.undo').addEventListener('click', () => {
+      takes = takes.slice(1);
+      render();
+    });
+    document.querySelector('.reset').addEventListener('click', () => {
+      takes = [];
+      render();
+    });
+    render();
+  </script>
+</body>
+</html>

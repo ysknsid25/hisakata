@@ -2,23 +2,26 @@ import { expect, within } from 'storybook/test';
 import preview from '../../../.storybook/preview';
 import poems from '../../_lib/poems.json';
 import {
-  CLEAR_LABEL,
+  takenByLabel,
   KARAFUDA_LABEL,
   RESTORE_LABEL,
-  takenByLabel,
-} from '../molecules/spectate-card';
-import {
-  NOT_FOUND_MESSAGE,
+  CLEAR_LABEL,
+  UNDO_LABEL,
   RESET_LABEL,
   SEARCH_LABEL,
-  SpectateScreen,
+  NOT_FOUND_MESSAGE,
   takenCountLabel,
   takenHeading,
-  UNDO_LABEL,
   viewLabel,
-} from './spectate-screen';
+} from '../../_lib/spectate';
+import { SpectateScreen } from './spectate-screen';
 
-const meta = preview.meta({ component: SpectateScreen, parameters: { layout: 'fullscreen' } });
+const meta = preview.meta({
+  component: SpectateScreen,
+  parameters: { layout: 'fullscreen' },
+  /** アプリの layout.tsx と同じく、画面を残りの高さに収める */
+  decorators: [Story => <div className="flex h-dvh flex-col"><Story /></div>],
+});
 
 export const Default = meta.story({
   /** 最初はすべての札が残っていて、取り消すものがない */

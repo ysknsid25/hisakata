@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { type MouseEvent, useId } from 'react';
 import { EXTERNAL_LINKS } from '@/app/_lib/links';
 import { PATHS } from '@/app/_lib/paths';
-import { KIMARIJI_TITLE, POEMS_TITLE } from '@/app/_lib/site';
+import { KIMARIJI_TITLE, POEMS_TITLE, SPECTATE_TITLE } from '@/app/_lib/site';
 
 const LABEL = 'メニュー';
 const FOCUS_RING = 'outline-none focus-visible:ring-2 focus-visible:ring-ring';
@@ -40,6 +40,9 @@ export function NavMenu() {
           </li>
           <li>
             <Link href={PATHS.kimariji} className={ITEM} onClick={close}>{KIMARIJI_TITLE}</Link>
+          </li>
+          <li>
+            <Link href={PATHS.spectate} className={ITEM} onClick={close}>{SPECTATE_TITLE}</Link>
           </li>
         </ul>
       </nav>

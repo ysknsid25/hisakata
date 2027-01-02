@@ -25,7 +25,8 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       <head>
         <meta name="color-scheme" content="light dark" />
       </head>
-      <body>
+      {/* data-fill の画面は、ヘッダを除いた残りの高さに収める */}
+      <body className="has-data-fill:flex has-data-fill:h-dvh has-data-fill:flex-col">
         <Header />
         {children}
       </body>

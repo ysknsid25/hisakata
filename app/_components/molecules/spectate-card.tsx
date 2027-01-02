@@ -3,18 +3,13 @@
 import { alchemist } from '@/alchemy';
 import type { Side, TakeOwner } from '@/alchemy';
 import type poems from '@/app/_lib/poems.json';
+import {
+  takenByLabel,
+  KARAFUDA_LABEL,
+  RESTORE_LABEL,
+  CLEAR_LABEL,
+} from '@/app/_lib/spectate';
 import { KarutaCard } from './karuta-card';
-
-/** 左右の呼び名 */
-export const SIDE_LABELS: Record<Side, string> = { left: '左', right: '右' };
-/** ラジオボタンの名前 */
-export const takenByLabel = (side: Side) => `${SIDE_LABELS[side]}が取った`;
-/** 1 枚の取り消しボタンの名前 */
-export const CLEAR_LABEL = '取り消す';
-/** 空札の呼び名。空札にするリンクにも出す */
-export const KARAFUDA_LABEL = '空札';
-/** 空札を残りに戻すボタンの名前 */
-export const RESTORE_LABEL = '戻す';
 
 const [LEFT, RIGHT] = alchemist.values.sides;
 const { karafuda } = alchemist.values;

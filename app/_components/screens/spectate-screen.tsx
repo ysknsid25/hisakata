@@ -4,32 +4,25 @@ import { Fragment, useRef, useState } from 'react';
 import { alchemist } from '@/alchemy';
 import type { Side, SpectateView, TakeOwner } from '@/alchemy';
 import poems from '@/app/_lib/poems.json';
+import {
+  SIDE_LABELS,
+  UNDO_LABEL,
+  RESET_LABEL,
+  SEARCH_LABEL,
+  NOT_FOUND_MESSAGE,
+  takenCountLabel,
+  differenceLabel,
+  takenHeading,
+  viewLabel,
+  type Take,
+} from '@/app/_lib/spectate';
 import { SPECTATE_TITLE } from '@/app/_lib/site';
 import { Button } from '../atoms/button';
-import { KARAFUDA_LABEL, SIDE_LABELS, SpectateCard, takenByLabel } from '../molecules/spectate-card';
-
-/** 検索ボックスの名前 */
-export const SEARCH_LABEL = '読まれた札を探す';
-/** すべて取り消すボタンの名前 */
-export const RESET_LABEL = 'すべて取り消す';
-/** 検索に当たる札がないときの言葉 */
-export const NOT_FOUND_MESSAGE = '見つかりません';
-/** 大きな数字の名前 */
-export const takenCountLabel = (side: Side) => `${SIDE_LABELS[side]}が取った枚数`;
-/** 片側が取った札の見出し */
-export const takenHeading = (side: Side, count: number) => `${takenByLabel(side)} ${count}枚`;
-/** 直前の記録を取り消すボタンの名前 */
-export const UNDO_LABEL = '直前の札を取り消す';
-
-/** 表示の切り替えの名前 */
-export const viewLabel = (view: SpectateView, count: number) => `${{ remaining: '残り', taken: '取った', karafuda: KARAFUDA_LABEL }[view]} ${count}枚`;
+import { SpectateCard } from '../molecules/spectate-card';
 
 const [LEFT, RIGHT] = alchemist.values.sides;
 const [REMAINING, TAKEN, KARAFUDA] = alchemist.values.spectateViews;
 const { karafuda } = alchemist.values;
-
-/** 読まれた札を、どちらが取ったか。空札は取った側の代わりに印が入る */
-type Take = Readonly<{ number: number; owner: TakeOwner }>;
 
 /** defaultTakes は新しい順 */
 type Props = { defaultTakes?: readonly Take[]; defaultView?: SpectateView };
@@ -115,7 +108,7 @@ export function SpectateScreen({ defaultTakes = [], defaultView = REMAINING }: P
   const results = keyword ? poems.filter(({ kamiNoKuKana }) => kamiNoKuKana.join('').startsWith(keyword)) : [];
 
   return (
-    <main className="mx-auto flex h-dvh max-w-7xl flex-col">
+    <main data-fill className="mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col">
       {/* 場所を札に回すため、見出しは読み上げだけにする */}
       <h1 className="sr-only">{SPECTATE_TITLE}</h1>
       {/* 枚数と検索は動かさず、下の札だけをスクロールする。札が上部の裏を通らないようにするため */}
@@ -123,7 +116,7 @@ export function SpectateScreen({ defaultTakes = [], defaultView = REMAINING }: P
         <div className="flex items-center justify-between px-2">
           {score(LEFT)}
           <div className="grid justify-items-center gap-2">
-            <p className="m-0 text-lg tabular-nums">{`差 ${difference}`}</p>
+            <p className="m-0 text-lg tabular-nums">{differenceLabel(difference)}</p>
             <div className="flex gap-2">
               {iconButton(UNDO_LABEL, 'M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3', () => setTakes(current => current.slice(1)))}
               {iconButton(RESET_LABEL, 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5', () => setTakes([]))}

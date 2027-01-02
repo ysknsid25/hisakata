@@ -3,12 +3,12 @@ import { expect, fn } from 'storybook/test';
 import preview from '../../../.storybook/preview';
 import poems from '../../_lib/poems.json';
 import {
-  CLEAR_LABEL,
+  takenByLabel,
   KARAFUDA_LABEL,
   RESTORE_LABEL,
-  SpectateCard,
-  takenByLabel,
-} from './spectate-card';
+  CLEAR_LABEL,
+} from '../../_lib/spectate';
+import { SpectateCard } from './spectate-card';
 
 const meta = preview.meta({
   component: SpectateCard,

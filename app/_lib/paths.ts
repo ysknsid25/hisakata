@@ -8,6 +8,8 @@ export const PATHS = {
   poems: '/poems',
   /** 決まり字ごとの一覧 */
   kimariji: '/kimariji',
+  /** 観戦モード */
+  spectate: '/spectate',
   /** ブラウザが CSP の違反を報告する受け口 */
   cspReport: '/csp',
   health: '/api/health',

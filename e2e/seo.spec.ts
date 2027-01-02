@@ -38,8 +38,8 @@ test('robots.txt は、すべてを許可して sitemap を案内する', async 
   expect(pathOf(/^Sitemap: (.+)$/m.exec(robots)?.[1] ?? null)).toBe(PATHS.sitemap);
 });
 
-test('sitemap には、スタート画面と一覧と決まり字一覧と各首を載せる', async ({ request }) => {
+test('sitemap には、スタート画面と一覧と決まり字一覧と観戦モードと各首を載せる', async ({ request }) => {
   const sitemap = await (await request.get(PATHS.sitemap)).text();
   const paths = [...sitemap.matchAll(/<loc>(.+?)<\/loc>/g)].map(([, url]) => pathOf(url ?? null));
-  expect(paths).toEqual([PATHS.home, PATHS.poems, PATHS.kimariji, ...poems.map(({ number }) => poemPath(number))]);
+  expect(paths).toEqual([PATHS.home, PATHS.poems, PATHS.kimariji, PATHS.spectate, ...poems.map(({ number }) => poemPath(number))]);
 });
