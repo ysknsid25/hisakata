@@ -29,5 +29,13 @@ const VIEW_NAMES: Record<SpectateView, string> = { remaining: '残り', taken: '
 /** 表示の切り替えの名前 */
 export const viewLabel = (view: SpectateView, count: number) => `${VIEW_NAMES[view]} ${count}枚`;
 
+/** スクロール中に出す、枚数だけの表示の名前 */
+export const FLOAT_LABEL = '枚数';
+
+/** スマホとして扱う、画面の短い辺の上限（px）。タブレットは含まない */
+const PHONE_SHORT_SIDE_MAX = 599;
+/** タッチで操作するスマホ。横向きも含む */
+export const PHONE_QUERY = `(pointer: coarse) and (max-width: ${PHONE_SHORT_SIDE_MAX}px), (pointer: coarse) and (max-height: ${PHONE_SHORT_SIDE_MAX}px)`;
+
 /** 読まれた札を、どちらが取ったか。空札は取った側の代わりに印が入る */
 export type Take = Readonly<{ number: number; owner: TakeOwner }>;

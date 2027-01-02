@@ -1,4 +1,10 @@
-import { expect, within } from 'storybook/test';
+import {
+  expect,
+  fireEvent,
+  spyOn,
+  waitFor,
+  within,
+} from 'storybook/test';
 import preview from '../../../.storybook/preview';
 import poems from '../../_lib/poems.json';
 import {
@@ -6,10 +12,12 @@ import {
   KARAFUDA_LABEL,
   RESTORE_LABEL,
   CLEAR_LABEL,
+  FLOAT_LABEL,
   UNDO_LABEL,
   RESET_LABEL,
   SEARCH_LABEL,
   NOT_FOUND_MESSAGE,
+  PHONE_QUERY,
   takenCountLabel,
   takenHeading,
   viewLabel,
@@ -147,3 +155,36 @@ export const Mobile = Taken.extend({
 export const MobileRemaining = Midgame.extend({ globals: { viewport: { value: 'mobile1' } } });
 
 export const MobileKarafuda = KarafudaList.extend({ globals: { viewport: { value: 'mobile1' } } });
+
+export const PhoneScrolling = Midgame.extend({
+  globals: { viewport: { value: 'mobile1' } },
+  /** テストのブラウザは PC なので、スマホと答えさせる */
+  beforeEach: () => {
+    spyOn(window, 'matchMedia').mockImplementation(query => ({ matches: query === PHONE_QUERY }) as MediaQueryList);
+  },
+  /** 指でスクロールしている間は上部が札と一緒に流れて枚数だけになり、止まると元に戻る */
+  play: async ({ canvas }) => {
+    const search = canvas.getByRole('searchbox', { name: SEARCH_LABEL });
+    const card = canvas.getAllByRole('listitem')[0]!;
+    const box = card.closest<HTMLElement>('.overflow-y-auto')!;
+    /** 枚数だけのフロート */
+    const float = () => canvas.queryByRole('group', { name: FLOAT_LABEL });
+    /** 検索ボックスが、スクロールする範囲の中に見えているか */
+    const searchShown = () => search.getBoundingClientRect().bottom > box.getBoundingClientRect().top;
+
+    // 指で動かしていないスクロールでは、変えない
+    box.scrollTop = 600;
+    await fireEvent.scroll(box);
+    await expect(float()).not.toBeInTheDocument();
+    await expect(searchShown()).toBe(true);
+
+    await fireEvent.touchStart(card);
+    await fireEvent.touchMove(card);
+    await fireEvent.scroll(box);
+    await expect(float()).toHaveTextContent('422');
+    await expect(searchShown()).toBe(false);
+
+    await waitFor(() => expect(searchShown()).toBe(true), { timeout: 2000 });
+    await expect(float()).not.toBeInTheDocument();
+  },
+});

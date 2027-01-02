@@ -31,3 +31,6 @@ export type SpectateView = (typeof spectateViews)[number];
 export const karafuda = 'karafuda';
 
 export type TakeOwner = Side | typeof karafuda;
+
+/** 観戦モードで、スクロールが止まってから元の表示に戻すまでの時間（ミリ秒） */
+export const spectateScrollIdleMs = 1000;
