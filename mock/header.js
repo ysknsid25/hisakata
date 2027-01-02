@@ -1,4 +1,4 @@
-// すべての画面に同じヘッダを出す
+// すべての画面に同じヘッダとフッタを出す
 document.body.insertAdjacentHTML('afterbegin', `
   <header>
     <a href="/" aria-label="スタート画面に戻る">🎴</a>
@@ -12,3 +12,13 @@ document.body.insertAdjacentHTML('afterbegin', `
     </nav>
   </header>
 `);
+
+// 観戦モードは、札を広く見せるためにフッタを出さない
+if (!document.body.classList.contains('spectate-page')) {
+  document.body.insertAdjacentHTML('beforeend', `
+    <footer>
+      <small>© 2026 Kanon</small>
+      <a href="https://x.com/ysknsid25" target="_blank" rel="noopener noreferrer" aria-label="連絡先の X を開く">𝕏</a>
+    </footer>
+  `);
+}

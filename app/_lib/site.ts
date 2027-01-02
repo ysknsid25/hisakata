@@ -23,4 +23,4 @@ export const SPECTATE_TITLE = '観戦モード';
 /** フッタに出す著作権の表示。年は、公開した年 */
 export const COPYRIGHT = '© 2026 Kanon';
 /** 連絡先へのリンクの名前 */
-export const CONTACT_LABEL = 'X で連絡する';
+export const CONTACT_LABEL = '連絡先の X を開く';

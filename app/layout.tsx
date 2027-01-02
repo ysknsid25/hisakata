@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { FONT_VARIABLES } from './_components/foundations/fonts';
+import { Footer } from './_components/layouts/footer';
 import { Header } from './_components/layouts/header';
 import { APP_NAME, GOOGLE_SITE_VERIFICATION, SITE_URL } from './_lib/site';
 import './globals.css';
@@ -25,10 +26,12 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       <head>
         <meta name="color-scheme" content="light dark" />
       </head>
-      {/* data-fill の画面は、ヘッダを除いた残りの高さに収める */}
-      <body className="has-data-fill:flex has-data-fill:h-dvh has-data-fill:flex-col">
+      {/* 中身が短くてもフッタは下に置く。data-fill の画面はフッタを出さず、ヘッダを除いた残りの高さに収める */}
+      <body className="flex min-h-dvh flex-col has-data-fill:h-dvh has-data-fill:[&>footer]:hidden">
         <Header />
-        {children}
+        {/* 画面を直接 flex の子にすると幅が中身に縮むので、1 枚はさむ */}
+        <div className="flex-1 has-data-fill:flex has-data-fill:min-h-0 has-data-fill:flex-col">{children}</div>
+        <Footer />
       </body>
     </html>
   );
